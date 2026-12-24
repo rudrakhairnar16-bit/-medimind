@@ -1,5 +1,5 @@
 /**
- * Fallback Keyword Classifier — Saathi Barrier Engine
+ * Fallback Keyword Classifier — MediMind Barrier Engine
  * Deterministic, no-LLM classification for offline mode.
  * Supports Hindi (Devanagari), English, and Hinglish (mixed).
  */

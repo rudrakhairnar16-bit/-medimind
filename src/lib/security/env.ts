@@ -1,5 +1,5 @@
 /**
- * Environment Validation — Saathi
+ * Environment Validation — MediMind
  * Validates all required environment variables at startup.
  * Fails fast with clear messages if config is missing.
  */

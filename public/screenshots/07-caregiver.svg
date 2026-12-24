@@ -1,0 +1,49 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Caregiver Dashboard • Adherence Analytics</text>
+
+  <text x="60" y="130" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Rahul's Dashboard — Kamla Ben's Care</text>
+
+  <!-- Stats row -->
+  <rect x="60" y="180" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="80" y="210" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Adherence Rate</text>
+  <text x="80" y="240" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#38bdf8">87%</text>
+
+  <rect x="360" y="180" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="380" y="210" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Missed Doses</text>
+  <text x="380" y="240" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#f87171">12 this month</text>
+
+  <rect x="660" y="180" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="680" y="210" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Active Alerts</text>
+  <text x="680" y="240" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#fbbf24">3</text>
+
+  <rect x="960" y="180" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="980" y="210" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Barriers Resolved</text>
+  <text x="980" y="240" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#4ade80">28</text>
+
+  <!-- Alerts list -->
+  <rect x="60" y="320" width="540" height="300" fill="#1e293b" rx="12"/>
+  <text x="80" y="350" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Recent Alerts</text>
+  <text x="80" y="380" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Amlodipine skipped — Side effect barrier</text>
+  <text x="80" y="405" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Metformin taken late — 45 min delay</text>
+  <text x="80" y="430" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• BP reading high — Doctor consult suggested</text>
+  <text x="80" y="455" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Navratri fast — Fasting plan drafted</text>
+
+  <!-- Call buttons -->
+  <rect x="620" y="320" width="600" height="120" fill="#1e293b" rx="12"/>
+  <text x="640" y="350" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Quick Actions</text>
+  <rect x="640" y="380" width="150" height="50" fill="#38bdf8" rx="8"/>
+  <text x="675" y="408" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Call Elder</text>
+  <rect x="810" y="380" width="150" height="50" fill="#38bdf8" rx="8"/>
+  <text x="845" y="408" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Send Message</text>
+  <rect x="980" y="380" width="150" height="50" fill="#38bdf8" rx="8"/>
+  <text x="1015" y="408" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Video Call</text>
+
+  <!-- SOS -->
+  <rect x="620" y="460" width="600" height="80" fill="#dc2626" rx="12"/>
+  <text x="640" y="490" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">EMERGENCY SOS • tel:112</text>
+
+  <text x="60" y="670" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Caregiver can monitor, act, and resolve barriers remotely.</text>
+</svg>

@@ -1,5 +1,5 @@
 /**
- * AI Fallback Implementations — Saathi
+ * AI Fallback Implementations — MediMind
  * Deterministic fallbacks when Gemini is unavailable or returns invalid output.
  * Every AI feature MUST have a fallback.
  */
@@ -14,6 +14,7 @@ import type {
   FastingPlanEntry,
   Overlap,
   DrugClass,
+  Occasion,
   AISource,
 } from '@/types';
 import type { ClassificationResult, DecisionContext } from '@/lib/barrier/types';
@@ -30,6 +31,40 @@ function generateId(): string {
 
 function nowISO(): string {
   return new Date().toISOString();
+}
+
+const VALID_OCCASIONS: Occasion[] = [
+  'ekadashi',
+  'navratri',
+  'roza',
+  'paryushan',
+  'karva_chauth',
+  'custom',
+];
+
+const VALID_DRUG_CLASSES: DrugClass[] = [
+  'insulin',
+  'sulfonylurea',
+  'metformin',
+  'antihypertensive',
+  'anticoagulant',
+  'statin',
+  'analgesic',
+  'other',
+];
+
+function safeOccasion(value: string): Occasion {
+  for (const v of VALID_OCCASIONS) {
+    if (v === value) return v;
+  }
+  return 'custom';
+}
+
+function safeDrugClass(value: string): DrugClass {
+  for (const v of VALID_DRUG_CLASSES) {
+    if (v === value) return v;
+  }
+  return 'other';
 }
 
 // ============================================================================
@@ -150,14 +185,14 @@ export function buildFastingPlanFallback(
   // Convert the AI input format back to the buildPlan input format
   const planInput = {
     elderId,
-    occasion: occasion as any,
+    occasion: safeOccasion(occasion),
     date,
     medicines: medicines.map(m => ({
       id: m.id,
       elderId,
       name: m.name,
       activeIngredient: m.name, // fallback
-      drugClass: m.drugClass as any,
+      drugClass: safeDrugClass(m.drugClass),
       doseText: '',
       times: [],
       withFood: false,

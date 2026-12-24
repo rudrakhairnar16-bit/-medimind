@@ -1,5 +1,5 @@
 /**
- * LanguageSwitcher — Saathi UI Component
+ * LanguageSwitcher — MediMind UI Component
  * Language selector with native names
  */
 
@@ -15,7 +15,7 @@ const LANGUAGES: Record<Language, { native: string; english: string }> = {
   hi: { native: 'हिन्दी', english: 'Hindi' },
 };
 
-const STORAGE_KEY = 'saathi_language';
+const STORAGE_KEY = 'medimind_language';
 
 export function LanguageSwitcher({
   language,
@@ -24,10 +24,9 @@ export function LanguageSwitcher({
   language: Language;
   onChange: (lang: Language) => void;
 }) {
-  const [mounted, setMounted] = useState(false);
+  const [mounted] = useState(typeof window !== 'undefined');
 
   useEffect(() => {
-    setMounted(true);
     // Load from localStorage on first mount if not provided
     try {
       const stored = localStorage.getItem(STORAGE_KEY) as Language | null;

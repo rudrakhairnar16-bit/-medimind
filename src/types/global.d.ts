@@ -1,5 +1,5 @@
 /**
- * Global Type Declarations — Saathi
+ * Global Type Declarations — MediMind
  * Browser APIs and environment types
  */
 

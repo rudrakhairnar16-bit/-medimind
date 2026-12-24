@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "src/remotion", "remotion.config.ts", "scripts"]
+  "exclude": ["node_modules", "src/remotion", "remotion.config.ts", "scripts", "RepoPilot AI"]
 }

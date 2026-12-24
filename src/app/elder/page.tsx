@@ -1,6 +1,6 @@
 /**
- * Elder Home Page — Saathi
- * 3 big buttons: Take Medicine, Talk to Saathi, I Need Help
+ * Elder Home Page — MediMind
+ * 3 big buttons: Take Medicine, Talk to MediMind, I Need Help
  */
 
 'use client';
@@ -81,7 +81,7 @@ export default function ElderHome() {
             fullWidth
             icon={<span style={{ fontSize: '1.8em' }}>💬</span>}
           >
-            {getMessage('languageEnglish', language) === 'English' ? 'Talk to Saathi' : 'साथी से बात करें'}
+            {getMessage('languageEnglish', language) === 'English' ? 'Talk to MediMind' : 'मेडिमाइंड से बात करें'}
           </BigButton>
         </Link>
 
@@ -97,12 +97,37 @@ export default function ElderHome() {
         </Link>
       </section>
 
+      {/* MediMind: Health & Wellness */}
+      <section aria-labelledby="mediMind-heading" className="space-y-4">
+        <h3 id="mediMind-heading" className="sr-only">MediMind Actions</h3>
+        <Link href="/elder/health" className="block">
+          <BigButton
+            size="xl"
+            variant="secondary"
+            fullWidth
+            icon={<span style={{ fontSize: '1.8em' }}>🩺</span>}
+          >
+            {getMessage('healthTitle', language)}
+          </BigButton>
+        </Link>
+        <Link href="/elder/wellness" className="block">
+          <BigButton
+            size="xl"
+            variant="secondary"
+            fullWidth
+            icon={<span style={{ fontSize: '1.8em' }}>🌿</span>}
+          >
+            {getMessage('wellnessTitle', language)}
+          </BigButton>
+        </Link>
+      </section>
+
       {/* Today's Medicines Preview */}
       {totalCount > 0 && (
         <section className="card p-4" aria-labelledby="medicines-heading">
           <h3 id="medicines-heading" className="text-lg font-bold mb-3 text-[var(--color-text-primary)] flex items-center gap-2">
             <span aria-hidden="true">📋</span>
-            Today's Medicines ({takenCount}/{totalCount} taken)
+            Today&apos;s Medicines ({takenCount}/{totalCount} taken)
           </h3>
           <div className="space-y-2 max-h-48 overflow-y-auto">
             {doses.slice(0, 4).map(dose => (

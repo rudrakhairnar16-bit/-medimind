@@ -1,4 +1,4 @@
--- Saathi Supabase Schema
+-- MediMind Supabase Schema
 -- Run this in Supabase SQL Editor (Dashboard > SQL Editor > New Query)
 
 -- Enable UUID extension

@@ -1,5 +1,5 @@
 /**
- * UI Components Barrel Export — Saathi
+ * UI Components Barrel Export — MediMind
  */
 
 export { BigButton } from './BigButton';

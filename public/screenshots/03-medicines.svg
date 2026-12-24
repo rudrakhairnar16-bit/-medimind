@@ -1,0 +1,36 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Medicines • Adherence Tracker</text>
+
+  <text x="60" y="130" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Today's Medicines</text>
+
+  <!-- Medicine cards -->
+  <rect x="60" y="180" width="540" height="120" fill="#1e293b" rx="12"/>
+  <text x="80" y="210" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Metformin 500mg</text>
+  <text x="80" y="240" font-family="system-ui, sans-serif" font-size="16" fill="#cbd5e1">8:00 AM • After breakfast</text>
+  <text x="80" y="265" font-family="system-ui, sans-serif" font-size="16" fill="#4ade80">✓ Taken</text>
+
+  <rect x="60" y="320" width="540" height="120" fill="#1e293b" rx="12"/>
+  <text x="80" y="350" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Amlodipine 5mg</text>
+  <text x="80" y="380" font-family="system-ui, sans-serif" font-size="16" fill="#cbd5e1">8:00 PM • After dinner</text>
+  <text x="80" y="405" font-family="system-ui, sans-serif" font-size="16" fill="#f87171">⚠ Skipped</text>
+
+  <rect x="60" y="460" width="540" height="120" fill="#1e293b" rx="12"/>
+  <text x="80" y="490" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Atorvastatin 20mg</text>
+  <text x="80" y="520" font-family="system-ui, sans-serif" font-size="16" fill="#cbd5e1">8:00 PM • After dinner</text>
+  <text x="80" y="545" font-family="system-ui, sans-serif" font-size="16" fill="#cbd5e1">Pending</text>
+
+  <!-- Adherence stats -->
+  <rect x="620" y="180" width="600" height="400" fill="#1e293b" rx="12"/>
+  <text x="640" y="210" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Weekly Adherence</text>
+  <text x="640" y="250" font-family="system-ui, sans-serif" font-size="48" font-weight="800" fill="#38bdf8">87%</text>
+  <text x="640" y="290" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">This week vs 72% last week</text>
+
+  <rect x="640" y="320" width="560" height="80" fill="#334155" rx="8"/>
+  <text x="660" y="350" font-family="system-ui, sans-serif" font-size="16" fill="#e2e8f0">Mon 90% • Tue 85% • Wed 95% • Thu 80% • Fri 90% • Sat 85% • Sun 80%</text>
+
+  <!-- Bottom note -->
+  <text x="60" y="670" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Tap any medicine to mark taken or report skip reason</text>
+</svg>

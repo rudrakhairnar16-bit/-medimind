@@ -1,0 +1,31 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">From Missed Dose to Resolved Barrier</text>
+
+  <!-- Closing hero -->
+  <rect x="40" y="140" width="1200" height="420" fill="#1e293b" rx="16"/>
+  <text x="80" y="220" font-family="system-ui, sans-serif" font-size="48" font-weight="800" fill="#ffffff">MediMind</text>
+  <text x="80" y="280" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#38bdf8">Not an alarm. A companion.</text>
+  <text x="80" y="330" font-family="system-ui, sans-serif" font-size="20" fill="#cbd5e1">Barrier-resolution engine for elderly medication adherence</text>
+  <text x="80" y="360" font-family="system-ui, sans-serif" font-size="20" fill="#cbd5e1">SYNAPHEX 2026 • PS 06 MediMind • AI in Healthcare</text>
+
+  <!-- Three pillars at bottom -->
+  <rect x="80" y="410" width="360" height="120" fill="#334155" rx="12"/>
+  <text x="100" y="440" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#38bdf8">Barrier Classification</text>
+  <text x="100" y="468" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">7 categories, cause-specific action</text>
+
+  <rect x="460" y="410" width="360" height="120" fill="#334155" rx="12"/>
+  <text x="480" y="440" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#4ade80">Wellness Recommendations</text>
+  <text x="480" y="468" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Draft-only AI, human confirmation</text>
+
+  <rect x="840" y="410" width="360" height="120" fill="#334155" rx="12"/>
+  <text x="860" y="440" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#fbbf24">Fasting + Doctor Note</text>
+  <text x="860" y="468" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Cultural fasting + memory bridge</text>
+
+  <!-- Call to action -->
+  <rect x="40" y="580" width="1200" height="90" fill="#38bdf8" rx="16"/>
+  <text x="80" y="628" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#0f172a">github.com/rudrakhairnar16/medimind</text>
+  <text x="80" y="660" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">SYNAPHEX 2026 Submission • Deadline: 31 Dec 2026</text>
+</svg>

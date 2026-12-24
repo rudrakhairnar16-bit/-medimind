@@ -1,5 +1,5 @@
 /**
- * SOSButton — Saathi UI Component
+ * SOSButton — MediMind UI Component
  * Sticky emergency button, always visible on elder screens
  */
 

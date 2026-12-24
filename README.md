@@ -1,11 +1,11 @@
-# Saathi — Elderly Medication Companion
+# MediMind — Elderly Medication Companion
 
-> **Reminders solve forgetting. Saathi solves all the reasons elders miss medicines.**
+> **Reminders solve forgetting. MediMind solves all the reasons elders miss medicines.**
 
 🎬 **Demo Video:** https://drive.google.com/file/d/1exPcMNaulomFE8BIwu4sv5H4Uy0kO_EZ/view?usp=sharing  
 📝 **LinkedIn Post:** https://lnkd.in/p/dkGv-4a9
 
-Saathi is an elderly-care medication companion for the **Catalyst Solo AI Hackathon** that goes beyond simple alarms by:
+MediMind is an elderly-care medication companion for the **SYNAPHEX 2026 Global AI & ML Hackathon** that goes beyond simple alarms by:
 - 🧠 **Kyun Chhoda?** — Understanding *why* a dose was missed (7 barrier categories) and taking cause-specific action
 - 🩺 **Doctor Ki Baat** — Converting doctor visits into simple notes, draft medicines, and overlap warnings
 - 🕌 **Vrat-Roza-Tyohar Planner** — Planning medicines around fasting days (Ekadashi, Navratri, Roza, Paryushan, Karva Chauth)
@@ -59,8 +59,8 @@ flowchart LR
 
 ```bash
 # Clone and install
-git clone https://github.com/rudrakhairnar16-bit/saathi.git
-cd saathi
+git clone https://github.com/rudrakhairnar16/medimind.git
+cd medimind
 npm install
 
 # Optional: Add Gemini API key for AI features
@@ -202,11 +202,11 @@ MIT — See [LICENSE](LICENSE) for details.
 
 ## 🙏 Acknowledgments
 
-- Built for **Catalyst Solo AI Hackathon** (Makers Need More × Google for Developers × Hack2Skill)
+- Built for **SYNAPHEX 2026 Global AI & ML Hackathon** (Innoverse × HackSyra)
 - Inspired by real elders: Kamla Ben (72, Vadodara), Rahul (40, son), Dr. Mehta
 - Uses **Google Gemini** for language understanding
 - Accessibility guided by **WCAG 2.1 AAA** and **Atkinson Hyperlegible** font
 
 ---
 
-**Not a medical device.** Saathi never diagnoses, prescribes, or changes doses. Always consult your doctor.
+**Not a medical device.** MediMind never diagnoses, prescribes, or changes doses. Always consult your doctor.

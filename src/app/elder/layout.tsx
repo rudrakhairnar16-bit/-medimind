@@ -1,5 +1,5 @@
 /**
- * Elder Layout — Saathi
+ * Elder Layout — MediMind
  * Providers for text size, contrast, language, and SOS button
  */
 
@@ -38,27 +38,23 @@ interface ElderProviderProps {
 export function ElderProvider({ children }: ElderProviderProps) {
   const [language, setLanguage] = useState<Language>(() => {
     if (typeof window !== 'undefined') {
-      return (localStorage.getItem('saathi_language') as Language | null) || 'en';
+      return (localStorage.getItem('medimind_language') as Language | null) || 'en';
     }
     return 'en';
   });
   const [textSize, setTextSize] = useState<TextSize>(() => {
     if (typeof window !== 'undefined') {
-      return (localStorage.getItem('saathi_text_size') as TextSize | null) || 'medium';
+      return (localStorage.getItem('medimind_text_size') as TextSize | null) || 'medium';
     }
     return 'medium';
   });
   const [highContrast, setHighContrast] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('saathi_high_contrast') === 'true';
+      return localStorage.getItem('medimind_high_contrast') === 'true';
     }
     return false;
   });
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [mounted] = useState(typeof window !== 'undefined');
 
   // Apply text size to document
   useEffect(() => {
@@ -66,7 +62,7 @@ export function ElderProvider({ children }: ElderProviderProps) {
     document.documentElement.classList.remove('text-sm', 'text-base', 'text-lg', 'text-xl');
     document.documentElement.classList.add(`text-${textSize}`);
     try {
-      localStorage.setItem('saathi_text_size', textSize);
+      localStorage.setItem('medimind_text_size', textSize);
     } catch {}
   }, [textSize, mounted]);
 
@@ -79,7 +75,7 @@ export function ElderProvider({ children }: ElderProviderProps) {
       document.documentElement.classList.remove('high-contrast');
     }
     try {
-      localStorage.setItem('saathi_high_contrast', String(highContrast));
+      localStorage.setItem('medimind_high_contrast', String(highContrast));
     } catch {}
   }, [highContrast, mounted]);
 
@@ -87,7 +83,7 @@ export function ElderProvider({ children }: ElderProviderProps) {
   useEffect(() => {
     if (!mounted) return;
     try {
-      localStorage.setItem('saathi_language', language);
+      localStorage.setItem('medimind_language', language);
     } catch {}
   }, [language, mounted]);
 
@@ -125,7 +121,7 @@ function ElderLayoutContent({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 bg-[var(--color-bg-primary)] border-b border-[var(--color-border-light)] px-4 py-3">
         <div className="container mx-auto flex items-center justify-between gap-4">
           <h1 className="text-xl font-bold text-[var(--color-text-primary)]">
-            Saathi
+            MediMind
           </h1>
           <div className="flex items-center gap-3">
             <LanguageSwitcher language={language} onChange={setLanguage} />

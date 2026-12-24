@@ -1,0 +1,45 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Wellness Recommendations • Draft-Only AI</text>
+
+  <text x="60" y="130" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Personalized Wellness Plan</text>
+
+  <!-- Recommendation cards -->
+  <rect x="60" y="180" width="380" height="150" fill="#1e293b" rx="12"/>
+  <text x="80" y="210" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#38bdf8">Diet</text>
+  <text x="80" y="240" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Reduce sodium. Add leafy greens and potassium-rich foods.</text>
+  <text x="80" y="270" font-family="system-ui, sans-serif" font-size="14" fill="#f87171">Priority: High • Status: Draft</text>
+
+  <rect x="460" y="180" width="380" height="150" fill="#1e293b" rx="12"/>
+  <text x="480" y="210" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#4ade80">Exercise</text>
+  <text x="480" y="240" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">20-minute walk daily after dinner. Monitor BP before/after.</text>
+  <text x="480" y="270" font-family="system-ui, sans-serif" font-size="14" fill="#f87171">Priority: Medium • Status: Draft</text>
+
+  <rect x="860" y="180" width="380" height="150" fill="#1e293b" rx="12"/>
+  <text x="880" y="210" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#fbbf24">Hydration</text>
+  <text x="880" y="240" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Drink 2-2.5L water daily. Sip between medications.</text>
+  <text x="880" y="270" font-family="system-ui, sans-serif" font-size="14" fill="#f87171">Priority: Medium • Status: Draft</text>
+
+  <rect x="60" y="350" width="380" height="150" fill="#1e293b" rx="12"/>
+  <text x="80" y="380" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#a78bfa">Medication Timing</text>
+  <text x="80" y="410" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Take BP meds with food to reduce stomach irritation.</text>
+  <text x="80" y="440" font-family="system-ui, sans-serif" font-size="14" fill="#f87171">Priority: High • Status: Draft</text>
+
+  <rect x="460" y="350" width="380" height="150" fill="#1e293b" rx="12"/>
+  <text x="480" y="380" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#fb923c">Doctor Visit</text>
+  <text x="480" y="410" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Schedule follow-up in 2 weeks for BP review.</text>
+  <text x="480" y="440" font-family="system-ui, sans-serif" font-size="14" fill="#f87171">Priority: High • Status: Draft • Needs Confirmation</text>
+
+  <rect x="860" y="350" width="380" height="150" fill="#1e293b" rx="12"/>
+  <text x="880" y="380" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#cbd5e1">Fasting Guidance</text>
+  <text x="880" y="410" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Navratri fast: Take meds with water pre-dawn. Ask doctor first.</text>
+  <text x="880" y="440" font-family="system-ui, sans-serif" font-size="14" fill="#f87171">Priority: High • Status: Draft • Needs Confirmation</text>
+
+  <!-- Draft-only banner -->
+  <rect x="60" y="520" width="1160" height="80" fill="#1e293b" rx="12"/>
+  <text x="80" y="555" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#fbbf24">⚠ Draft-only AI — All recommendations require doctor/patient confirmation before use</text>
+
+  <text x="60" y="670" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Never changes doses or schedules. Human oversight for clinical decisions.</text>
+</svg>

@@ -1,5 +1,5 @@
 /**
- * Repository Interface — Saathi
+ * Repository Interface — MediMind
  * Pure abstraction over data storage. Implementations: in-memory (default) or Supabase.
  */
 
@@ -19,6 +19,13 @@ import type {
   DoseStatus,
   PlanStatus,
   AlertLevel,
+  Resolution,
+  ResolutionAction,
+  ResolutionStatus,
+  HealthReading,
+  WellnessRecommendation,
+  Appointment,
+  Reminder,
 } from '@/types';
 
 export interface Repository {
@@ -61,8 +68,47 @@ export interface Repository {
 
   // ---- Alerts ----
   createAlert(alert: Alert): Promise<Alert>;
+  getAlertById(id: string): Promise<Alert | null>;
   getAlertsByElder(elderId: string, unresolvedOnly?: boolean): Promise<Alert[]>;
   resolveAlert(id: string): Promise<Alert | null>;
+  updateAlert(id: string, updates: Partial<Alert>): Promise<Alert | null>;
+
+  // ---- Resolutions ----
+  createResolution(resolution: Resolution): Promise<Resolution>;
+  getResolutionsByAlert(alertId: string): Promise<Resolution[]>;
+  getResolutionsByElder(elderId: string): Promise<Resolution[]>;
+
+  // ---- Health Readings (MediMind) ----
+  createHealthReading(reading: HealthReading): Promise<HealthReading>;
+  getHealthReadingsByElder(elderId: string): Promise<HealthReading[]>;
+  getHealthReading(id: string): Promise<HealthReading | null>;
+
+  // ---- Wellness Recommendations (MediMind) ----
+  createWellnessRecommendation(
+    recommendation: WellnessRecommendation,
+  ): Promise<WellnessRecommendation>;
+  getWellnessRecommendationsByElder(
+    elderId: string,
+  ): Promise<WellnessRecommendation[]>;
+  updateWellnessRecommendation(
+    id: string,
+    updates: Partial<WellnessRecommendation>,
+  ): Promise<WellnessRecommendation | null>;
+
+  // ---- Appointments (MediMind) ----
+  createAppointment(appointment: Appointment): Promise<Appointment>;
+  getAppointmentsByElder(elderId: string): Promise<Appointment[]>;
+  getAppointment(id: string): Promise<Appointment | null>;
+  updateAppointment(
+    id: string,
+    updates: Partial<Appointment>,
+  ): Promise<Appointment | null>;
+
+  // ---- Reminders (MediMind) ----
+  createReminder(reminder: Reminder): Promise<Reminder>;
+  getRemindersByElder(elderId: string): Promise<Reminder[]>;
+  getPendingReminders(elderId: string): Promise<Reminder[]>;
+  acknowledgeReminder(id: string): Promise<Reminder | null>;
 
   // ---- Overlaps ----
   findOverlaps(medicines: Medicine[]): Promise<Overlap[]>;
@@ -80,4 +126,8 @@ export interface SeedData {
   people: Person[];
   medicines: Medicine[];
   doseEvents: DoseEvent[];
+  healthReadings: HealthReading[];
+  wellnessRecommendations: WellnessRecommendation[];
+  appointments: Appointment[];
+  reminders: Reminder[];
 }

@@ -1,0 +1,43 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Privacy &amp; Medical Safety</text>
+
+  <text x="60" y="130" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Responsible AI — Built for SYNAPHEX 2026</text>
+
+  <!-- Safety guarantees -->
+  <rect x="60" y="180" width="540" height="200" fill="#1e293b" rx="12"/>
+  <text x="80" y="210" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#38bdf8">AI Safety Guarantees</text>
+  <text x="80" y="245" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• All AI outputs are draft status only</text>
+  <text x="80" y="270" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Zod validates every Gemini response</text>
+  <text x="80" y="295" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Deterministic fallbacks for all AI features</text>
+  <text x="80" y="320" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Red-flag detection → emergency flow</text>
+  <text x="80" y="345" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Rate limiting: 10/min on AI routes</text>
+
+  <!-- Medical safety -->
+  <rect x="620" y="180" width="600" height="200" fill="#1e293b" rx="12"/>
+  <text x="640" y="210" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#4ade80">Medical Safety — Never:</text>
+  <text x="640" y="245" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Change doses or schedules</text>
+  <text x="640" y="270" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Diagnose medical conditions</text>
+  <text x="640" y="295" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Prescribe medications</text>
+  <text x="640" y="320" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Override doctor's orders</text>
+  <text x="640" y="345" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Human oversight for clinical decisions</text>
+
+  <!-- Privacy -->
+  <rect x="60" y="400" width="540" height="200" fill="#1e293b" rx="12"/>
+  <text x="80" y="430" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#fbbf24">Data Privacy</text>
+  <text x="80" y="465" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Fictional seed data only — no real PHI</text>
+  <text x="80" y="490" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• No unauthorized collection of personal info</text>
+  <text x="80" y="515" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Health data stays on device / user-controlled</text>
+  <text x="80" y="540" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Consent-based sharing with caregivers</text>
+
+  <!-- Red flags -->
+  <rect x="620" y="400" width="600" height="200" fill="#1e293b" rx="12"/>
+  <text x="640" y="430" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f87171">Red-Flag Symptoms → Emergency</text>
+  <text x="640" y="465" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Chest pain • Fainting • Breathlessness</text>
+  <text x="640" y="490" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">• Stroke signs • Severe headache</text>
+  <text x="640" y="515" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">→ Auto-emergency flow with SOS &amp; tel:112</text>
+
+  <text x="60" y="650" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Not a medical device. Always consult your doctor.</text>
+</svg>

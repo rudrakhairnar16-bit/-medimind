@@ -1,0 +1,41 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Health Data Analysis • Blood Pressure • Glucose • Weight</text>
+
+  <text x="60" y="130" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Health Readings</text>
+
+  <!-- Reading cards -->
+  <rect x="60" y="180" width="380" height="140" fill="#1e293b" rx="12"/>
+  <text x="80" y="210" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Blood Pressure</text>
+  <text x="80" y="240" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#f87171">150/95</text>
+  <text x="80" y="275" font-family="system-ui, sans-serif" font-size="16" fill="#f87171">⚠ High</text>
+  <text x="80" y="300" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Recorded 2 hours ago</text>
+
+  <rect x="460" y="180" width="380" height="140" fill="#1e293b" rx="12"/>
+  <text x="480" y="210" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Blood Glucose</text>
+  <text x="480" y="240" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#4ade80">110 mg/dL</text>
+  <text x="480" y="275" font-family="system-ui, sans-serif" font-size="16" fill="#4ade80">✓ Normal</text>
+  <text x="480" y="300" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Recorded this morning</text>
+
+  <rect x="860" y="180" width="380" height="140" fill="#1e293b" rx="12"/>
+  <text x="880" y="210" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Weight</text>
+  <text x="880" y="240" font-family="system-ui, sans-serif" font-size="32" font-weight="800" fill="#fbbf24">78 kg</text>
+  <text x="880" y="275" font-family="system-ui, sans-serif" font-size="16" fill="#fbbf24">⚠ Elevated</text>
+  <text x="880" y="300" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Recorded yesterday</text>
+
+  <!-- Add reading form -->
+  <rect x="60" y="340" width="1160" height="160" fill="#1e293b" rx="12"/>
+  <text x="80" y="370" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Add New Reading</text>
+  <text x="80" y="400" font-family="system-ui, sans-serif" font-size="16" fill="#cbd5e1">Type: Blood Pressure • Value: 130/85 • Time: Now • Source: Home Monitor</text>
+  <rect x="80" y="420" width="200" height="40" fill="#38bdf8" rx="6"/>
+  <text x="130" y="448" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Save Reading</text>
+
+  <!-- Risk summary -->
+  <rect x="60" y="520" width="1160" height="120" fill="#334155" rx="12"/>
+  <text x="80" y="550" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Overall Risk: Moderate</text>
+  <text x="80" y="580" font-family="system-ui, sans-serif" font-size="16" fill="#cbd5e1">BP elevated — consult doctor if persists. Glucose within range.</text>
+
+  <text x="60" y="670" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">All readings analyzed deterministically. No AI diagnosis. Fictional data.</text>
+</svg>

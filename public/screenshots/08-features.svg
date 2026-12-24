@@ -1,0 +1,37 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Doctor Note • Fasting Planner • Privacy</text>
+
+  <text x="60" y="130" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Three AI-Powered Pillars</text>
+
+  <!-- Pillar 1 -->
+  <rect x="60" y="180" width="380" height="220" fill="#1e293b" rx="12"/>
+  <text x="80" y="210" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#38bdf8">1. Kyun Chhoda? (Why Skipped)</text>
+  <text x="80" y="245" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Voice/text/tap → AI classifies barrier → cause-specific action</text>
+  <text x="80" y="270" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">7 categories: Forgot, Side Effect, Feels Better, Cost, Swallowing, Fear, Other</text>
+
+  <!-- Pillar 2 -->
+  <rect x="460" y="180" width="380" height="220" fill="#1e293b" rx="12"/>
+  <text x="480" y="210" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#4ade80">2. Doctor Ki Baat (Memory Bridge)</text>
+  <text x="480" y="245" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Paste doctor's words → 5 plain-language lines + draft medicines + overlap warnings</text>
+  <text x="480" y="270" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Draft-only — never changes doses without confirmation</text>
+
+  <!-- Pillar 3 -->
+  <rect x="860" y="180" width="380" height="220" fill="#1e293b" rx="12"/>
+  <text x="880" y="210" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#fbbf24">3. Vrat-Roza-Tyohar Planner</text>
+  <text x="880" y="245" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Per-medicine fasting guidance for Navratri, Roza, Ekadashi, Karva Chauth, Paryushan</text>
+  <text x="880" y="270" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Food / Empty stomach / Ask doctor per medication</text>
+
+  <!-- Privacy section -->
+  <rect x="60" y="420" width="1160" height="160" fill="#334155" rx="12"/>
+  <text x="80" y="450" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Patient Data Privacy &amp; Security</text>
+  <text x="80" y="480" font-family="system-ui, sans-serif" font-size="15" fill="#cbd5e1">• Fictional seed data only — no real PHI</text>
+  <text x="80" y="505" font-family="system-ui, sans-serif" font-size="15" fill="#cbd5e1">• All AI outputs are drafts requiring human confirmation</text>
+  <text x="80" y="530" font-family="system-ui, sans-serif" font-size="15" fill="#cbd5e1">• Zod validation + rate limiting on all API routes</text>
+  <text x="80" y="555" font-family="system-ui, sans-serif" font-size="15" fill="#cbd5e1">• Not a medical device — consult your doctor</text>
+
+  <text x="60" y="640" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">SYNAPHEX 2026 • PS 06 MediMind • AI in Healthcare</text>
+  <text x="60" y="675" font-family="system-ui, sans-serif" font-size="14" fill="#94a3b8">Built by rudrakhairnar16 • KPGU College • Repository: github.com/rudrakhairnar16/medimind</text>
+</svg>

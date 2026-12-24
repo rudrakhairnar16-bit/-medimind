@@ -1,5 +1,5 @@
 /**
- * Database Module Barrel Export — Saathi
+ * Database Module Barrel Export — MediMind
  * Smart factory: uses Supabase if configured, otherwise in-memory
  */
 
@@ -36,6 +36,9 @@ export async function getRepository(): Promise<Repository> {
     }
   }
 
+  if (!repositoryInstance) {
+    throw new Error('Repository initialization failed');
+  }
   return repositoryInstance;
 }
 

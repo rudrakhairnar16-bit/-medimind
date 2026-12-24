@@ -1,0 +1,47 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Why Skipped • Barrier Classification</text>
+
+  <text x="60" y="130" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Why did you skip your dose?</text>
+  <text x="60" y="165" font-family="system-ui, sans-serif" font-size="18" fill="#cbd5e1">Amlodipine 5mg — 8:00 PM • After dinner</text>
+
+  <!-- 7 barrier cards -->
+  <rect x="60" y="200" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="80" y="230" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#38bdf8">Forgot</text>
+  <text x="80" y="255" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Routine anchor → reminder set</text>
+
+  <rect x="360" y="200" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="380" y="230" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f87171">Side Effect</text>
+  <text x="380" y="255" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Doctor alert + empathy response</text>
+
+  <rect x="660" y="200" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="680" y="230" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#4ade80">Feels Better</text>
+  <text x="680" y="255" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Doctor consult reminder</text>
+
+  <rect x="960" y="200" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="980" y="230" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#fbbf24">Cost / Stock</text>
+  <text x="980" y="255" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Refill reminder + pharmacy alert</text>
+
+  <rect x="60" y="340" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="80" y="370" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#a78bfa">Swallowing</text>
+  <text x="80" y="395" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Alternate form request to doctor</text>
+
+  <rect x="360" y="340" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="380" y="370" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#fb923c">Fear / Belief</text>
+  <text x="380" y="395" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Counseling + caregiver notify</text>
+
+  <rect x="660" y="340" width="280" height="120" fill="#1e293b" rx="12"/>
+  <text x="680" y="370" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#cbd5e1">Other</text>
+  <text x="680" y="395" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Free text + caregiver review</text>
+
+  <!-- Voice input -->
+  <rect x="60" y="480" width="1160" height="120" fill="#1e293b" rx="12"/>
+  <circle x="120" y="530" r="20" fill="#38bdf8"/>
+  <text x="150" y="538" font-family="system-ui, sans-serif" font-size="18" fill="#ffffff">Voice input active — "मुझे दवा नहीं ली" (I didn't take medicine)</text>
+
+  <!-- Result banner -->
+  <rect x="60" y="620" width="1160" height="60" fill="#334155" rx="8"/>
+  <text x="80" y="650" font-family="system-ui, sans-serif" font-size="16" fill="#4ade80">✓ Barrier classified: Forgot → Routine anchor reminder set for 9:00 PM</text>
+</svg>

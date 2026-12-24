@@ -1,5 +1,5 @@
 /**
- * Gemini AI Client — Saathi
+ * Gemini AI Client — MediMind
  * Server-only. All AI calls go through this client with validation and fallbacks.
  */
 
@@ -26,6 +26,13 @@ import {
   getGenericAIFallback,
 } from './fallbacks';
 import { aiRateLimiterCheck } from '@/lib/security/rateLimit';
+import { translateAIResponse, translate, translationService } from '@/lib/translation';
+
+// Helper: batch translate with concurrency control
+async function translateBatch(texts: string[], targetLang: Language): Promise<string[]> {
+  if (targetLang === 'en') return texts;
+  return translationService.translateBatch(texts, targetLang);
+}
 
 // ============================================================================
 // Configuration
@@ -79,7 +86,7 @@ export async function classifyBarrier(
   const client = getClient();
   if (!client) {
     // No API key - use fallback
-    const fallback = classifyBarrierFallbackWrapper(input.text, input.language, input.context as any);
+    const fallback = classifyBarrierFallbackWrapper(input.text, input.language, undefined);
     return { ...fallback, source: 'fallback' };
   }
 
@@ -113,11 +120,11 @@ Output JSON only.`;
 
     // Validation failed - use fallback
     console.warn('[AI] Barrier classification validation failed:', validation.error);
-    const fallback = classifyBarrierFallbackWrapper(input.text, input.language, input.context as any);
+    const fallback = classifyBarrierFallbackWrapper(input.text, input.language, undefined);
     return { ...fallback, source: 'fallback' };
   } catch (error) {
     console.error('[AI] Barrier classification error:', error);
-    const fallback = classifyBarrierFallbackWrapper(input.text, input.language, input.context as any);
+    const fallback = classifyBarrierFallbackWrapper(input.text, input.language, undefined);
     return { ...fallback, source: 'fallback' };
   }
 }
@@ -218,9 +225,24 @@ Output JSON only.`;
     const validation = validateDoctorNote(parsed);
 
     if (validation.success) {
+      // Translate response to target language if needed (safety net)
+      let simpleLines = validation.data.simpleLines;
+      let draftMedicines = validation.data.draftMedicines;
+
+      if (input.language === 'hi') {
+        simpleLines = await translateBatch(simpleLines, 'hi');
+        draftMedicines = await Promise.all(draftMedicines.map(async (med) => ({
+          ...med,
+          name: await translate(med.name, 'hi'),
+          activeIngredient: await translate(med.activeIngredient, 'hi'),
+          doseText: await translate(med.doseText, 'hi'),
+          prescribedBy: await translate(med.prescribedBy, 'hi'),
+        })));
+      }
+
       return {
-        simpleLines: validation.data.simpleLines,
-        draftMedicines: validation.data.draftMedicines,
+        simpleLines,
+        draftMedicines,
         source: 'gemini',
       };
     }
@@ -316,7 +338,7 @@ export async function enhanceFastingPlan(
       input.elderId,
       input.occasion,
       input.date,
-      input.medicines as any,
+      input.medicines,
       input.language
     );
     return { entries: fallback.entries, source: 'fallback' };
@@ -347,7 +369,16 @@ Output JSON only.`;
     const validation = validateFastingPlan(parsed);
 
     if (validation.success) {
-      return { entries: validation.data.entries, source: 'gemini' };
+      // Translate response to target language if needed (safety net)
+      let entries = validation.data.entries;
+      if (input.language === 'hi') {
+        entries = await Promise.all(entries.map(async (entry) => ({
+          ...entry,
+          reason: await translate(entry.reason, 'hi'),
+          askDoctor: await translate(entry.askDoctor, 'hi'),
+        })));
+      }
+      return { entries, source: 'gemini' };
     }
 
     console.warn('[AI] Fasting plan validation failed:', validation.error);
@@ -355,7 +386,7 @@ Output JSON only.`;
       input.elderId,
       input.occasion,
       input.date,
-      input.medicines as any,
+      input.medicines,
       input.language
     );
     return { entries: fallback.entries, source: 'fallback' };
@@ -365,7 +396,7 @@ Output JSON only.`;
       input.elderId,
       input.occasion,
       input.date,
-      input.medicines as any,
+      input.medicines,
       input.language
     );
     return { entries: fallback.entries, source: 'fallback' };

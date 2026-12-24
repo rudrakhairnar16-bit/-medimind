@@ -1,5 +1,5 @@
 /**
- * Caregiver Layout — Saathi
+ * Caregiver Layout — MediMind
  * Simpler layout for caregiver dashboard
  */
 
@@ -17,7 +17,7 @@ export default function CaregiverLayout({ children }: CaregiverLayoutProps) {
       <header className="sticky top-0 z-40 bg-[var(--color-bg-primary)] border-b border-[var(--color-border-light)] px-4 py-3">
         <div className="container mx-auto flex items-center justify-between">
           <h1 className="text-xl font-bold text-[var(--color-text-primary)]">
-            Saathi — Caregiver Dashboard
+            MediMind — Caregiver Dashboard
           </h1>
           <a href="/elder" className="text-[var(--color-brand-primary)] hover:underline text-sm">
             ← Elder View

@@ -1,5 +1,5 @@
 /**
- * Fasting Rules — Saathi Vrat-Roza-Tyohar Planner
+ * Fasting Rules — MediMind Vrat-Roza-Tyohar Planner
  * Pure data tables and types for fasting guidance.
  * Deterministic rules that AI CANNOT override (only enhance phrasing).
  */

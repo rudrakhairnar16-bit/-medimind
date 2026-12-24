@@ -1,5 +1,5 @@
 /**
- * Medicine Overlap & Interaction Checker — Saathi
+ * Medicine Overlap & Interaction Checker — MediMind
  * Pure deterministic functions for finding duplicate ingredients and risky pairs.
  * Runs on every doctor note and fasting plan as a safety net.
  */

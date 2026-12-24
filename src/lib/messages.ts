@@ -1,5 +1,5 @@
 /**
- * Friendly Messages — Saathi
+ * Friendly Messages — MediMind
  * All user-facing messages in English and Hindi.
  * Never show raw errors to elders.
  */
@@ -356,6 +356,294 @@ export const MESSAGES: Record<string, MessageSet> = {
   saving: {
     en: 'Saving...',
     hi: 'सेव हो रहा है...',
+  },
+
+  // Resolution Timeline
+  resolutionResolved: {
+    en: 'Resolved',
+    hi: 'हल हुआ',
+  },
+  resolutionHistory: {
+    en: 'Resolution History',
+    hi: 'समाधान इतिहास',
+  },
+  takeAction: {
+    en: 'Take Action',
+    hi: 'कार्रवाई करें',
+  },
+  actionContactedElder: {
+    en: 'Called / messaged the elder',
+    hi: 'बुजुर्ग को कॉल / मैसेज किया',
+  },
+  actionContactedDoctor: {
+    en: 'Contacted the doctor',
+    hi: 'डॉक्टर से संपर्क किया',
+  },
+  actionAdjustedSchedule: {
+    en: 'Adjusted medicine timing',
+    hi: 'दवा का समय बदला',
+  },
+  actionRefilledMedicine: {
+    en: 'Arranged refill / new stock',
+    hi: 'रिफिल / नया स्टॉक मंगवाया',
+  },
+  actionDoseSkippedOk: {
+    en: 'Skipped dose was appropriate',
+    hi: 'खुराक छोड़ना सही था',
+  },
+  actionInProgress: {
+    en: 'Working on it',
+    hi: 'काम कर रहा हूँ',
+  },
+  actionEscalated: {
+    en: 'Escalated to doctor/family',
+    hi: 'डॉक्टर/परिवार को बढ़ाया',
+  },
+  followUpScheduled: {
+    en: 'Follow-up scheduled',
+    hi: 'फॉलो-अप निर्धारित',
+  },
+  resolvedOn: {
+    en: 'Resolved on',
+    hi: 'हल हुआ',
+  },
+  markInProgress: {
+    en: 'Mark In Progress',
+    hi: 'प्रगति में मार्क करें',
+  },
+  escalate: {
+    en: 'Escalate',
+    hi: 'बढ़ाएं',
+  },
+  alertResolved: {
+    en: 'Alert Resolved',
+    hi: 'अलर्ट हल हुआ',
+  },
+  resolvedBy: {
+    en: 'Resolved by',
+    hi: 'हल किया',
+  },
+
+  // MediMind: Health Readings
+  healthTitle: {
+    en: 'Health Readings',
+    hi: 'स्वास्थ्य रीडिंग्स',
+  },
+  healthAddReading: {
+    en: 'Add Health Reading',
+    hi: 'स्वास्थ्य रीडिंग जोड़ें',
+  },
+  healthReadingType: {
+    en: 'Reading Type',
+    hi: 'रीडिंग का प्रकार',
+  },
+  healthReadingValue: {
+    en: 'Value',
+    hi: 'मूल्य',
+  },
+  healthReadingUnit: {
+    en: 'Unit',
+    hi: 'इकाई',
+  },
+  healthReadingRecordedAt: {
+    en: 'Recorded At',
+    hi: 'रिकॉर्ड किया गया',
+  },
+  healthReadingRecordedBy: {
+    en: 'Recorded By',
+    hi: 'द्वारा रिकॉर्ड किया गया',
+  },
+  healthReadingNotes: {
+    en: 'Notes',
+    hi: 'नोट्स',
+  },
+  healthReadingSaved: {
+    en: 'Health reading saved successfully.',
+    hi: 'स्वास्थ्य रीडिंग सफलतापूर्वक सेव हो गई।',
+  },
+  healthReadingError: {
+    en: 'Failed to save health reading. Try again.',
+    hi: 'स्वास्थ्य रीडिंग सेव करने में विफल। फिर से कोशिश करें।',
+  },
+  healthReadingNotFound: {
+    en: 'Reading not found.',
+    hi: 'रीडिंग नहीं मिली।',
+  },
+  missingElderId: {
+    en: 'Elder ID is required.',
+    hi: 'बुजुर्ग आईडी आवश्यक है।',
+  },
+
+  // MediMind: Health Analysis
+  healthAnalysisTitle: {
+    en: 'Health Analysis',
+    hi: 'स्वास्थ्य विश्लेषण',
+  },
+  healthAnalysisOverallNormal: {
+    en: 'Overall: All readings look normal.',
+    hi: 'कुल मिलाकर: सभी रीडिंग्स सामान्य लगती हैं।',
+  },
+  healthAnalysisOverallCaution: {
+    en: 'Overall: Some readings need attention. Talk to your doctor.',
+    hi: 'कुल मिलाकर: कुछ रीडिंग्स पर ध्यान देने की जरूरत है। डॉक्टर से बात करें।',
+  },
+  healthAnalysisOverallHigh: {
+    en: 'Overall: High risk readings detected. Contact your doctor immediately.',
+    hi: 'कुल मिलाकर: उच्च जोखिम वाली रीडिंग्स पाई गईं। तुरंत डॉक्टर से संपर्क करें।',
+  },
+  healthRiskNormal: {
+    en: 'Normal',
+    hi: 'सामान्य',
+  },
+  healthRiskCaution: {
+    en: 'Caution',
+    hi: 'सावधानी',
+  },
+  healthRiskHigh: {
+    en: 'High Risk',
+    hi: 'उच्च जोखिम',
+  },
+  healthNeedsAttention: {
+    en: 'Needs Attention',
+    hi: 'ध्यान देने की जरूरत',
+  },
+  healthAllNormal: {
+    en: 'All your readings are in a healthy range. Keep tracking!',
+    hi: 'आपकी सभी रीडिंग्स स्वस्थ सीमा में हैं। ट्रैकिंग जारी रखें!',
+  },
+
+  // MediMind: Wellness Recommendations
+  wellnessTitle: {
+    en: 'Wellness Recommendations',
+    hi: 'स्वास्थ्य सुझाव',
+  },
+  wellnessDiet: {
+    en: 'Diet',
+    hi: 'आहार',
+  },
+  wellnessExercise: {
+    en: 'Exercise',
+    hi: 'व्यायाम',
+  },
+  wellnessSleep: {
+    en: 'Sleep',
+    hi: 'नींद',
+  },
+  wellnessHydration: {
+    en: 'Hydration',
+    hi: 'हाइड्रेशन',
+  },
+  wellnessMedicationTiming: {
+    en: 'Medication Timing',
+    hi: 'दवा का समय',
+  },
+  wellnessFastingGuidance: {
+    en: 'Fasting Guidance',
+    hi: 'उपवास मार्गदर्शन',
+  },
+  wellnessDoctorVisit: {
+    en: 'Doctor Visit',
+    hi: 'डॉक्टर से मुलाकात',
+  },
+  wellnessPriorityHigh: {
+    en: 'High Priority',
+    hi: 'उच्च प्राथमिकता',
+  },
+  wellnessPriorityMedium: {
+    en: 'Medium Priority',
+    hi: 'मध्यम प्राथमिकता',
+  },
+  wellnessPriorityLow: {
+    en: 'Low Priority',
+    hi: 'निम्न प्राथमिकता',
+  },
+  wellnessConfirmationNeeded: {
+    en: 'Needs caregiver or doctor confirmation before acting.',
+    hi: 'कार्रवाई से पहले देखभाल करने वाले या डॉक्टर की पुष्टि की जरूरत है।',
+  },
+  wellnessAcknowledged: {
+    en: 'Acknowledged',
+    hi: 'स्वीकार किया गया',
+  },
+  wellnessDismissed: {
+    en: 'Dismissed',
+    hi: 'खारिज किया गया',
+  },
+
+  // MediMind: Appointments
+  appointmentsTitle: {
+    en: 'Appointments',
+    hi: 'अपॉइंटमेंट्स',
+  },
+  appointmentsAdd: {
+    en: 'Add Appointment',
+    hi: 'अपॉइंटमेंट जोड़ें',
+  },
+  appointmentsType: {
+    en: 'Appointment Type',
+    hi: 'अपॉइंटमेंट का प्रकार',
+  },
+  appointmentsProvider: {
+    en: 'Provider / Clinic',
+    hi: 'प्रदाता / क्लिनिक',
+  },
+  appointmentsScheduledAt: {
+    en: 'Scheduled At',
+    hi: 'निर्धारित समय',
+  },
+  appointmentsStatus: {
+    en: 'Status',
+    hi: 'स्थिति',
+  },
+  appointmentsScheduled: {
+    en: 'Scheduled',
+    hi: 'निर्धारित',
+  },
+  appointmentsCompleted: {
+    en: 'Completed',
+    hi: 'पूरा हुआ',
+  },
+  appointmentsMissed: {
+    en: 'Missed',
+    hi: 'छूटा',
+  },
+  appointmentsCancelled: {
+    en: 'Cancelled',
+    hi: 'रद्द किया गया',
+  },
+  appointmentsReminder: {
+    en: 'Appointment Reminder',
+    hi: 'अपॉइंटमेंट रिमाइंडर',
+  },
+  appointmentsReminderMessage: {
+    en: 'You have an appointment with {provider} at {time}.',
+    hi: 'आपका {provider} के साथ {time} पर अपॉइंटमेंट है।',
+  },
+
+  // MediMind: Reminders
+  remindersTitle: {
+    en: 'Medicine Reminders',
+    hi: 'दवा रिमाइंडर',
+  },
+  remindersPending: {
+    en: 'Pending Reminders',
+    hi: 'लंबित रिमाइंडर',
+  },
+  remindersAcknowledge: {
+    en: 'Acknowledge',
+    hi: 'स्वीकार करें',
+  },
+  remindersTaken: {
+    en: 'Marked as Taken',
+    hi: 'ली गई मार्क करें',
+  },
+  remindersSkipped: {
+    en: 'Marked as Skipped',
+    hi: 'छूटी मार्क करें',
+  },
+  remindersNoPending: {
+    en: 'No pending reminders. All up to date!',
+    hi: 'कोई लंबित रिमाइंडर नहीं। सब अप टू डेट!',
   },
 };
 

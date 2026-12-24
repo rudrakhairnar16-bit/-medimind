@@ -1,0 +1,43 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">Elder Home • Hindi/English • Voice Enabled</text>
+
+  <!-- Welcome -->
+  <text x="60" y="130" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#ffffff">नमस्ते, Kamla Ben</text>
+  <text x="60" y="165" font-family="system-ui, sans-serif" font-size="20" fill="#cbd5e1">Today is Monday, December 28, 2026</text>
+
+  <!-- 3 Big Buttons (64px+ touch targets) -->
+  <rect x="60" y="200" width="380" height="140" fill="#38bdf8" rx="16"/>
+  <text x="90" y="250" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Take Medicine</text>
+  <text x="90" y="285" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Mark dose as taken</text>
+
+  <rect x="460" y="200" width="380" height="140" fill="#4ade80" rx="16"/>
+  <text x="490" y="250" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Talk to MediMind</text>
+  <text x="490" y="285" font-family="system-ui, sans-serif" font-size="16" fill="#0f172a">Voice / Text / Hinglish</text>
+
+  <rect x="860" y="200" width="380" height="140" fill="#f87171" rx="16"/>
+  <text x="890" y="250" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff">I Need Help</text>
+  <text x="890" y="285" font-family="system-ui, sans-serif" font-size="16" fill="#ffffff">SOS • tel:112 • 2-tap</text>
+
+  <!-- Accessibility badges -->
+  <rect x="60" y="380" width="300" height="60" fill="#334155" rx="8"/>
+  <text x="80" y="410" font-family="system-ui, sans-serif" font-size="16" fill="#ffffff">A (20px) A+ (24px) A++ (28px)</text>
+
+  <rect x="380" y="380" width="300" height="60" fill="#334155" rx="8"/>
+  <text x="400" y="410" font-family="system-ui, sans-serif" font-size="16" fill="#ffffff">WCAG AAA Contrast</text>
+
+  <rect x="700" y="380" width="300" height="60" fill="#334155" rx="8"/>
+  <text x="720" y="410" font-family="system-ui, sans-serif" font-size="16" fill="#ffffff">64px Touch Targets</text>
+
+  <rect x="1020" y="380" width="220" height="60" fill="#334155" rx="8"/>
+  <text x="1040" y="410" font-family="system-ui, sans-serif" font-size="16" fill="#ffffff">Read Aloud</text>
+
+  <!-- SOS Button (sticky) -->
+  <rect x="1080" y="620" width="180" height="70" fill="#dc2626" rx="16"/>
+  <text x="1120" y="658" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#ffffff">SOS</text>
+
+  <!-- Footer status -->
+  <text x="60" y="680" font-family="system-ui, sans-serif" font-size="14" fill="#64748b">Offline-first • Fictional data • Not a medical device</text>
+</svg>

@@ -1,5 +1,5 @@
 /**
- * In-Memory Repository Implementation — Saathi
+ * In-Memory Repository Implementation — MediMind
  * Zero-setup demo store. Resets on cold start. Seeded with fictional data.
  */
 
@@ -22,6 +22,13 @@ import type {
   AlertLevel,
   Barrier,
   Action,
+  Resolution,
+  ResolutionAction,
+  ResolutionStatus,
+  HealthReading,
+  WellnessRecommendation,
+  Appointment,
+  Reminder,
 } from '@/types';
 import type { Repository, SeedData } from './repo';
 import { Repository as RepoInterface } from './repo';
@@ -34,6 +41,11 @@ interface MemoryStore {
   visitNotes: Map<string, VisitNote>;
   fastingPlans: Map<string, FastingPlan>;
   alerts: Map<string, Alert>;
+  resolutions: Map<string, Resolution>;
+  healthReadings: Map<string, HealthReading>;
+  wellnessRecommendations: Map<string, WellnessRecommendation>;
+  appointments: Map<string, Appointment>;
+  reminders: Map<string, Reminder>;
 }
 
 function createStore(): MemoryStore {
@@ -45,6 +57,11 @@ function createStore(): MemoryStore {
     visitNotes: new Map(),
     fastingPlans: new Map(),
     alerts: new Map(),
+    resolutions: new Map(),
+    healthReadings: new Map(),
+    wellnessRecommendations: new Map(),
+    appointments: new Map(),
+    reminders: new Map(),
   };
 }
 
@@ -353,6 +370,11 @@ export class InMemoryRepository implements RepoInterface {
     return alert;
   }
 
+  async getAlertById(id: string): Promise<Alert | null> {
+    await this.ensureSeeded();
+    return this.store.alerts.get(id) ?? null;
+  }
+
   async getAlertsByElder(elderId: string, unresolvedOnly = false): Promise<Alert[]> {
     await this.ensureSeeded();
     return Array.from(this.store.alerts.values())
@@ -369,8 +391,158 @@ export class InMemoryRepository implements RepoInterface {
     return updated;
   }
 
+  async updateAlert(id: string, updates: Partial<Alert>): Promise<Alert | null> {
+    await this.ensureSeeded();
+    const existing = this.store.alerts.get(id);
+    if (!existing) return null;
+    const updated = { ...existing, ...updates };
+    this.store.alerts.set(id, updated);
+    return updated;
+  }
+
+  // ---- Resolutions ----
+  async createResolution(resolution: Resolution): Promise<Resolution> {
+    await this.ensureSeeded();
+    this.store.resolutions.set(resolution.id, resolution);
+    return resolution;
+  }
+
+  async getResolutionsByAlert(alertId: string): Promise<Resolution[]> {
+    await this.ensureSeeded();
+    return Array.from(this.store.resolutions.values())
+      .filter(r => r.alertId === alertId)
+      .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+  }
+
+  async getResolutionsByElder(elderId: string): Promise<Resolution[]> {
+    await this.ensureSeeded();
+    const alerts = Array.from(this.store.alerts.values()).filter(a => a.elderId === elderId);
+    const alertIds = new Set(alerts.map(a => a.id));
+    return Array.from(this.store.resolutions.values())
+      .filter(r => alertIds.has(r.alertId))
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  // ---- Health Readings (MediMind) ----
+  async createHealthReading(reading: HealthReading): Promise<HealthReading> {
+    await this.ensureSeeded();
+    this.store.healthReadings.set(reading.id, reading);
+    return reading;
+  }
+
+  async getHealthReadingsByElder(elderId: string): Promise<HealthReading[]> {
+    await this.ensureSeeded();
+    return Array.from(this.store.healthReadings.values())
+      .filter(r => r.elderId === elderId)
+      .sort((a, b) => new Date(b.recordedAt).getTime() - new Date(a.recordedAt).getTime());
+  }
+
+  async getHealthReading(id: string): Promise<HealthReading | null> {
+    await this.ensureSeeded();
+    return this.store.healthReadings.get(id) ?? null;
+  }
+
+  // ---- Wellness Recommendations (MediMind) ----
+  async createWellnessRecommendation(
+    recommendation: WellnessRecommendation,
+  ): Promise<WellnessRecommendation> {
+    await this.ensureSeeded();
+    this.store.wellnessRecommendations.set(recommendation.id, recommendation);
+    return recommendation;
+  }
+
+  async getWellnessRecommendationsByElder(
+    elderId: string,
+  ): Promise<WellnessRecommendation[]> {
+    await this.ensureSeeded();
+    return Array.from(this.store.wellnessRecommendations.values())
+      .filter(r => r.elderId === elderId)
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+      );
+  }
+
+  async updateWellnessRecommendation(
+    id: string,
+    updates: Partial<WellnessRecommendation>,
+  ): Promise<WellnessRecommendation | null> {
+    await this.ensureSeeded();
+    const existing = this.store.wellnessRecommendations.get(id);
+    if (!existing) return null;
+    const updated = { ...existing, ...updates };
+    this.store.wellnessRecommendations.set(id, updated);
+    return updated;
+  }
+
+  // ---- Appointments (MediMind) ----
+  async createAppointment(appointment: Appointment): Promise<Appointment> {
+    await this.ensureSeeded();
+    this.store.appointments.set(appointment.id, appointment);
+    return appointment;
+  }
+
+  async getAppointmentsByElder(elderId: string): Promise<Appointment[]> {
+    await this.ensureSeeded();
+    return Array.from(this.store.appointments.values())
+      .filter(a => a.elderId === elderId)
+      .sort(
+        (a, b) =>
+          new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime(),
+      );
+  }
+
+  async getAppointment(id: string): Promise<Appointment | null> {
+    await this.ensureSeeded();
+    return this.store.appointments.get(id) ?? null;
+  }
+
+  async updateAppointment(
+    id: string,
+    updates: Partial<Appointment>,
+  ): Promise<Appointment | null> {
+    await this.ensureSeeded();
+    const existing = this.store.appointments.get(id);
+    if (!existing) return null;
+    const updated = { ...existing, ...updates };
+    this.store.appointments.set(id, updated);
+    return updated;
+  }
+
+  // ---- Reminders (MediMind) ----
+  async createReminder(reminder: Reminder): Promise<Reminder> {
+    await this.ensureSeeded();
+    this.store.reminders.set(reminder.id, reminder);
+    return reminder;
+  }
+
+  async getRemindersByElder(elderId: string): Promise<Reminder[]> {
+    await this.ensureSeeded();
+    return Array.from(this.store.reminders.values())
+      .filter(r => r.elderId === elderId)
+      .sort(
+        (a, b) =>
+          new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime(),
+      );
+  }
+
+  async getPendingReminders(elderId: string): Promise<Reminder[]> {
+    await this.ensureSeeded();
+    return (await this.getRemindersByElder(elderId)).filter(r => !r.acknowledged);
+  }
+
+  async acknowledgeReminder(id: string): Promise<Reminder | null> {
+    await this.ensureSeeded();
+    const existing = this.store.reminders.get(id);
+    if (!existing) return null;
+    const updated = { ...existing, acknowledged: true };
+    this.store.reminders.set(id, updated);
+    return updated;
+  }
+
   // ---- Overlaps ----
   async findOverlaps(medicines: Medicine[]): Promise<Overlap[]> {
+    await this.ensureSeeded();
     // This is a pure function, but keeping it here for interface completeness
     // Actual implementation in overlap/checker.ts
     return [];
@@ -443,6 +615,124 @@ export class InMemoryRepository implements RepoInterface {
         resolved: false,
       };
       this.store.alerts.set(alert.id, alert);
+    }
+
+    // Seed fictional health readings for demo
+    const seedReadings: HealthReading[] = [
+      {
+        id: 'hr_bp1',
+        elderId: elder.id,
+        type: 'blood_pressure',
+        value: '135/85',
+        unit: 'mmHg',
+        recordedAt: new Date(Date.now() - 2 * 86400000).toISOString(),
+        recordedBy: elder.id,
+        notes: 'Morning reading after breakfast',
+        riskLevel: 'caution',
+        source: 'fallback',
+      },
+      {
+        id: 'hr_glucose1',
+        elderId: elder.id,
+        type: 'blood_glucose',
+        value: '110 mg/dL',
+        unit: 'mg/dL',
+        recordedAt: new Date(Date.now() - 1 * 86400000).toISOString(),
+        recordedBy: elder.id,
+        notes: 'Fasting reading',
+        riskLevel: 'normal',
+        source: 'fallback',
+      },
+      {
+        id: 'hr_weight1',
+        elderId: elder.id,
+        type: 'weight',
+        value: '72 kg',
+        unit: 'kg',
+        recordedAt: new Date(Date.now() - 3 * 86400000).toISOString(),
+        recordedBy: elder.id,
+        notes: 'Weekly weigh-in',
+        riskLevel: 'normal',
+        source: 'fallback',
+      },
+    ];
+
+    for (const reading of seedReadings) {
+      this.store.healthReadings.set(reading.id, reading);
+    }
+
+    // Seed fictional wellness recommendations for demo
+    const seedRecommendations: WellnessRecommendation[] = [
+      {
+        id: 'rec_diet1',
+        elderId: elder.id,
+        type: 'diet',
+        title: 'Eat a balanced diet',
+        description: 'Eat whole grains, vegetables, and fruits. Reduce sugar and fried food.',
+        priority: 'medium',
+        actionable: true,
+        requiresConfirmation: false,
+        sourceReadingIds: ['hr_bp1'],
+        status: 'pending',
+        createdAt: new Date(Date.now() - 1 * 86400000).toISOString(),
+        language: 'hi',
+      },
+      {
+        id: 'rec_walk1',
+        elderId: elder.id,
+        type: 'exercise',
+        title: 'Take light walks',
+        description: 'A 15-20 minute daily walk helps keep blood pressure and weight in check.',
+        priority: 'medium',
+        actionable: true,
+        requiresConfirmation: false,
+        sourceReadingIds: ['hr_bp1', 'hr_weight1'],
+        status: 'pending',
+        createdAt: new Date(Date.now() - 1 * 86400000).toISOString(),
+        language: 'hi',
+      },
+    ];
+
+    for (const rec of seedRecommendations) {
+      this.store.wellnessRecommendations.set(rec.id, rec);
+    }
+
+    // Seed fictional appointments for demo
+    const tomorrow = addDays(new Date(), 1);
+    tomorrow.setHours(10, 0, 0, 0);
+
+    const seedAppointments: Appointment[] = [
+      {
+        id: 'apt_doc1',
+        elderId: elder.id,
+        type: 'doctor_visit',
+        title: 'Follow-up with Dr. Mehta',
+        provider: 'Dr. Mehta',
+        scheduledAt: tomorrow.toISOString(),
+        status: 'scheduled',
+        reminderSent: false,
+        notes: 'Quarterly check-up — bring health readings',
+        language: 'hi',
+      },
+    ];
+
+    for (const apt of seedAppointments) {
+      this.store.appointments.set(apt.id, apt);
+    }
+
+    // Seed fictional reminders for today's dose events
+    const todaysEvents = await this.getTodaysDoseEvents(elder.id);
+    for (const event of todaysEvents.slice(0, 2)) {
+      const reminder: Reminder = {
+        id: `rem_${event.id}`,
+        elderId: elder.id,
+        medicineId: event.medicineId,
+        doseEventId: event.id,
+        scheduledAt: event.scheduledAt,
+        acknowledged: false,
+        language: 'hi',
+      };
+      this.store.reminders.set(reminder.id, reminder);
     }
 
     this.seeded = true;

@@ -1,5 +1,5 @@
 /**
- * Supabase Repository Implementation — Saathi
+ * Supabase Repository Implementation — MediMind
  * Persistent storage for production deployments.
  * Implements the Repository interface from repo.ts
  */
@@ -23,6 +23,13 @@ import type {
   AlertLevel,
   Barrier,
   Action,
+  Resolution,
+  ResolutionAction,
+  ResolutionStatus,
+  HealthReading,
+  WellnessRecommendation,
+  Appointment,
+  Reminder,
 } from '@/types';
 import type { Repository, SeedData } from './repo';
 import { v4 as uuidv4 } from 'uuid';
@@ -46,6 +53,7 @@ function getSupabase(): SupabaseClient {
 // Type Mappers (DB ↔ Domain)
 // ============================================================================
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapPersonFromDB(row: any): Person {
   return {
     id: row.id,
@@ -56,7 +64,7 @@ function mapPersonFromDB(row: any): Person {
   };
 }
 
-function mapPersonToDB(person: Person): any {
+function mapPersonToDB(person: Person): Record<string, unknown> {
   return {
     id: person.id,
     role: person.role,
@@ -66,6 +74,7 @@ function mapPersonToDB(person: Person): any {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapMedicineFromDB(row: any): Medicine {
   return {
     id: row.id,
@@ -81,7 +90,7 @@ function mapMedicineFromDB(row: any): Medicine {
   };
 }
 
-function mapMedicineToDB(medicine: Medicine): any {
+function mapMedicineToDB(medicine: Medicine): Record<string, unknown> {
   return {
     id: medicine.id,
     elder_id: medicine.elderId,
@@ -96,6 +105,7 @@ function mapMedicineToDB(medicine: Medicine): any {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapDoseEventFromDB(row: any): DoseEvent {
   return {
     id: row.id,
@@ -107,7 +117,7 @@ function mapDoseEventFromDB(row: any): DoseEvent {
   };
 }
 
-function mapDoseEventToDB(event: DoseEvent): any {
+function mapDoseEventToDB(event: DoseEvent): Record<string, unknown> {
   return {
     id: event.id,
     medicine_id: event.medicineId,
@@ -118,6 +128,7 @@ function mapDoseEventToDB(event: DoseEvent): any {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapSkipReportFromDB(row: any): SkipReport {
   return {
     id: row.id,
@@ -134,7 +145,7 @@ function mapSkipReportFromDB(row: any): SkipReport {
   };
 }
 
-function mapSkipReportToDB(report: SkipReport): any {
+function mapSkipReportToDB(report: SkipReport): Record<string, unknown> {
   return {
     id: report.id,
     dose_event_id: report.doseEventId,
@@ -150,6 +161,7 @@ function mapSkipReportToDB(report: SkipReport): any {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapVisitNoteFromDB(row: any): VisitNote {
   return {
     id: row.id,
@@ -163,7 +175,7 @@ function mapVisitNoteFromDB(row: any): VisitNote {
   };
 }
 
-function mapVisitNoteToDB(note: VisitNote): any {
+function mapVisitNoteToDB(note: VisitNote): Record<string, unknown> {
   return {
     id: note.id,
     elder_id: note.elderId,
@@ -176,6 +188,7 @@ function mapVisitNoteToDB(note: VisitNote): any {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapFastingPlanFromDB(row: any): FastingPlan {
   return {
     id: row.id,
@@ -189,7 +202,7 @@ function mapFastingPlanFromDB(row: any): FastingPlan {
   };
 }
 
-function mapFastingPlanToDB(plan: FastingPlan): any {
+function mapFastingPlanToDB(plan: FastingPlan): Record<string, unknown> {
   return {
     id: plan.id,
     elder_id: plan.elderId,
@@ -202,6 +215,7 @@ function mapFastingPlanToDB(plan: FastingPlan): any {
   };
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapAlertFromDB(row: any): Alert {
   return {
     id: row.id,
@@ -213,7 +227,7 @@ function mapAlertFromDB(row: any): Alert {
   };
 }
 
-function mapAlertToDB(alert: Alert): any {
+function mapAlertToDB(alert: Alert): Record<string, unknown> {
   return {
     id: alert.id,
     elder_id: alert.elderId,
@@ -221,6 +235,161 @@ function mapAlertToDB(alert: Alert): any {
     reason: alert.reason,
     created_at: alert.createdAt,
     resolved: alert.resolved,
+  };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapResolutionFromDB(row: any): Resolution {
+  return {
+    id: row.id,
+    alertId: row.alert_id,
+    caregiverId: row.caregiver_id,
+    action: row.action,
+    notes: row.notes,
+    status: row.status,
+    createdAt: row.created_at,
+    resolvedAt: row.resolved_at,
+    followUpAt: row.follow_up_at,
+  };
+}
+
+function mapResolutionToDB(resolution: Resolution): Record<string, unknown> {
+  return {
+    id: resolution.id,
+    alert_id: resolution.alertId,
+    caregiver_id: resolution.caregiverId,
+    action: resolution.action,
+    notes: resolution.notes,
+    status: resolution.status,
+    created_at: resolution.createdAt,
+    resolved_at: resolution.resolvedAt,
+    follow_up_at: resolution.followUpAt,
+  };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapHealthReadingFromDB(row: any): HealthReading {
+  return {
+    id: row.id,
+    elderId: row.elder_id,
+    type: row.type,
+    value: row.value,
+    unit: row.unit,
+    recordedAt: row.recorded_at,
+    recordedBy: row.recorded_by,
+    notes: row.notes,
+    riskLevel: row.risk_level,
+    source: row.source,
+  };
+}
+
+function mapHealthReadingToDB(reading: HealthReading): Record<string, unknown> {
+  return {
+    id: reading.id,
+    elder_id: reading.elderId,
+    type: reading.type,
+    value: reading.value,
+    unit: reading.unit,
+    recorded_at: reading.recordedAt,
+    recorded_by: reading.recordedBy,
+    notes: reading.notes,
+    risk_level: reading.riskLevel,
+    source: reading.source,
+  };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapWellnessRecommendationFromDB(row: any): WellnessRecommendation {
+  return {
+    id: row.id,
+    elderId: row.elder_id,
+    type: row.type,
+    title: row.title,
+    description: row.description,
+    priority: row.priority,
+    actionable: row.actionable,
+    requiresConfirmation: row.requires_confirmation,
+    sourceReadingIds: row.source_reading_ids,
+    status: row.status,
+    createdAt: row.created_at,
+    language: row.language,
+  };
+}
+
+function mapWellnessRecommendationToDB(rec: WellnessRecommendation): Record<string, unknown> {
+  return {
+    id: rec.id,
+    elder_id: rec.elderId,
+    type: rec.type,
+    title: rec.title,
+    description: rec.description,
+    priority: rec.priority,
+    actionable: rec.actionable,
+    requires_confirmation: rec.requiresConfirmation,
+    source_reading_ids: rec.sourceReadingIds,
+    status: rec.status,
+    created_at: rec.createdAt,
+    language: rec.language,
+  };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapAppointmentFromDB(row: any): Appointment {
+  return {
+    id: row.id,
+    elderId: row.elder_id,
+    type: row.type,
+    title: row.title,
+    provider: row.provider,
+    scheduledAt: row.scheduled_at,
+    status: row.status,
+    reminderSent: row.reminder_sent,
+    confirmedBy: row.confirmed_by,
+    notes: row.notes,
+    language: row.language,
+  };
+}
+
+function mapAppointmentToDB(apt: Appointment): Record<string, unknown> {
+  return {
+    id: apt.id,
+    elder_id: apt.elderId,
+    type: apt.type,
+    title: apt.title,
+    provider: apt.provider,
+    scheduled_at: apt.scheduledAt,
+    status: apt.status,
+    reminder_sent: apt.reminderSent,
+    confirmed_by: apt.confirmedBy,
+    notes: apt.notes,
+    language: apt.language,
+  };
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function mapReminderFromDB(row: any): Reminder {
+  return {
+    id: row.id,
+    elderId: row.elder_id,
+    medicineId: row.medicine_id,
+    doseEventId: row.dose_event_id,
+    scheduledAt: row.scheduled_at,
+    sentAt: row.sent_at,
+    acknowledged: row.acknowledged,
+    language: row.language,
+  };
+}
+
+function mapReminderToDB(reminder: Reminder): Record<string, unknown> {
+  return {
+    id: reminder.id,
+    elder_id: reminder.elderId,
+    medicine_id: reminder.medicineId,
+    dose_event_id: reminder.doseEventId,
+    scheduled_at: reminder.scheduledAt,
+    sent_at: reminder.sentAt,
+    acknowledged: reminder.acknowledged,
+    language: reminder.language,
   };
 }
 
@@ -427,11 +596,199 @@ export class SupabaseRepository implements Repository {
     return mapAlertFromDB(data);
   }
 
+  async getAlertById(id: string): Promise<Alert | null> {
+    const { data, error } = await this.sb.from('alerts').select('*').eq('id', id).single();
+    if (error || !data) return null;
+    return mapAlertFromDB(data);
+  }
+
+  async updateAlert(id: string, updates: Partial<Alert>): Promise<Alert | null> {
+    const { data, error } = await this.sb.from('alerts').update(mapAlertToDB(updates as Alert)).eq('id', id).select().single();
+    if (error || !data) return null;
+    return mapAlertFromDB(data);
+  }
+
+  // ---- Resolutions ----
+  async createResolution(resolution: Resolution): Promise<Resolution> {
+    const { data, error } = await this.sb.from('resolutions').insert(mapResolutionToDB(resolution)).select().single();
+    if (error) throw error;
+    return mapResolutionFromDB(data);
+  }
+
+  async getResolutionsByAlert(alertId: string): Promise<Resolution[]> {
+    const { data, error } = await this.sb.from('resolutions').select('*').eq('alert_id', alertId).order('created_at', { ascending: true });
+    if (error || !data) return [];
+    return data.map(mapResolutionFromDB);
+  }
+
+  async getResolutionsByElder(elderId: string): Promise<Resolution[]> {
+    // Get all alerts for this elder first
+    const { data: alerts, error: alertsError } = await this.sb.from('alerts').select('id').eq('elder_id', elderId);
+    if (alertsError || !alerts) return [];
+    const alertIds = alerts.map(a => a.id);
+    if (alertIds.length === 0) return [];
+    const { data, error } = await this.sb.from('resolutions').select('*').in('alert_id', alertIds).order('created_at', { ascending: false });
+    if (error || !data) return [];
+    return data.map(mapResolutionFromDB);
+  }
+
   // ---- Overlaps ----
   async findOverlaps(medicines: Medicine[]): Promise<Overlap[]> {
     // This is a pure function, keeping for interface completeness
     // Actual implementation in overlap/checker.ts
     return [];
+  }
+
+  // ---- Health Readings (MediMind) ----
+  async createHealthReading(reading: HealthReading): Promise<HealthReading> {
+    const { data, error } = await this.sb
+      .from('health_readings')
+      .insert(mapHealthReadingToDB(reading))
+      .select()
+      .single();
+    if (error) throw error;
+    return mapHealthReadingFromDB(data);
+  }
+
+  async getHealthReadingsByElder(elderId: string): Promise<HealthReading[]> {
+    const { data, error } = await this.sb
+      .from('health_readings')
+      .select('*')
+      .eq('elder_id', elderId)
+      .order('recorded_at', { ascending: false });
+    if (error || !data) return [];
+    return data.map(mapHealthReadingFromDB);
+  }
+
+  async getHealthReading(id: string): Promise<HealthReading | null> {
+    const { data, error } = await this.sb
+      .from('health_readings')
+      .select('*')
+      .eq('id', id)
+      .single();
+    if (error || !data) return null;
+    return mapHealthReadingFromDB(data);
+  }
+
+  // ---- Wellness Recommendations (MediMind) ----
+  async createWellnessRecommendation(
+    recommendation: WellnessRecommendation,
+  ): Promise<WellnessRecommendation> {
+    const { data, error } = await this.sb
+      .from('wellness_recommendations')
+      .insert(mapWellnessRecommendationToDB(recommendation))
+      .select()
+      .single();
+    if (error) throw error;
+    return mapWellnessRecommendationFromDB(data);
+  }
+
+  async getWellnessRecommendationsByElder(
+    elderId: string,
+  ): Promise<WellnessRecommendation[]> {
+    const { data, error } = await this.sb
+      .from('wellness_recommendations')
+      .select('*')
+      .eq('elder_id', elderId)
+      .order('created_at', { ascending: false });
+    if (error || !data) return [];
+    return data.map(mapWellnessRecommendationFromDB);
+  }
+
+  async updateWellnessRecommendation(
+    id: string,
+    updates: Partial<WellnessRecommendation>,
+  ): Promise<WellnessRecommendation | null> {
+    const { data, error } = await this.sb
+      .from('wellness_recommendations')
+      .update(mapWellnessRecommendationToDB(updates as WellnessRecommendation))
+      .eq('id', id)
+      .select()
+      .single();
+    if (error || !data) return null;
+    return mapWellnessRecommendationFromDB(data);
+  }
+
+  // ---- Appointments (MediMind) ----
+  async createAppointment(appointment: Appointment): Promise<Appointment> {
+    const { data, error } = await this.sb
+      .from('appointments')
+      .insert(mapAppointmentToDB(appointment))
+      .select()
+      .single();
+    if (error) throw error;
+    return mapAppointmentFromDB(data);
+  }
+
+  async getAppointmentsByElder(elderId: string): Promise<Appointment[]> {
+    const { data, error } = await this.sb
+      .from('appointments')
+      .select('*')
+      .eq('elder_id', elderId)
+      .order('scheduled_at', { ascending: true });
+    if (error || !data) return [];
+    return data.map(mapAppointmentFromDB);
+  }
+
+  async getAppointment(id: string): Promise<Appointment | null> {
+    const { data, error } = await this.sb
+      .from('appointments')
+      .select('*')
+      .eq('id', id)
+      .single();
+    if (error || !data) return null;
+    return mapAppointmentFromDB(data);
+  }
+
+  async updateAppointment(
+    id: string,
+    updates: Partial<Appointment>,
+  ): Promise<Appointment | null> {
+    const { data, error } = await this.sb
+      .from('appointments')
+      .update(mapAppointmentToDB(updates as Appointment))
+      .eq('id', id)
+      .select()
+      .single();
+    if (error || !data) return null;
+    return mapAppointmentFromDB(data);
+  }
+
+  // ---- Reminders (MediMind) ----
+  async createReminder(reminder: Reminder): Promise<Reminder> {
+    const { data, error } = await this.sb
+      .from('reminders')
+      .insert(mapReminderToDB(reminder))
+      .select()
+      .single();
+    if (error) throw error;
+    return mapReminderFromDB(data);
+  }
+
+  async getRemindersByElder(elderId: string): Promise<Reminder[]> {
+    const { data, error } = await this.sb
+      .from('reminders')
+      .select('*')
+      .eq('elder_id', elderId)
+      .order('scheduled_at', { ascending: true });
+    if (error || !data) return [];
+    return data.map(mapReminderFromDB);
+  }
+
+  async getPendingReminders(elderId: string): Promise<Reminder[]> {
+    const all = await this.getRemindersByElder(elderId);
+    return all.filter(r => !r.acknowledged);
+  }
+
+  async acknowledgeReminder(id: string): Promise<Reminder | null> {
+    const { data, error } = await this.sb
+      .from('reminders')
+      .update({ acknowledged: true })
+      .eq('id', id)
+      .select()
+      .single();
+    if (error || !data) return null;
+    return mapReminderFromDB(data);
   }
 
   // ---- Seeding ----
@@ -544,7 +901,11 @@ export class SupabaseRepository implements Repository {
   }
 
   async clearData(): Promise<void> {
-    const tables = ['alerts', 'fasting_plans', 'visit_notes', 'skip_reports', 'dose_events', 'medicines', 'people'];
+    const tables = [
+      'alerts', 'fasting_plans', 'visit_notes', 'skip_reports', 'dose_events',
+      'medicines', 'people', 'health_readings', 'wellness_recommendations',
+      'appointments', 'reminders',
+    ];
     for (const table of tables) {
       await this.sb.from(table).delete().neq('id', '00000000-0000-0000-0000-000000000000');
     }
@@ -569,3 +930,4 @@ export async function getSupabaseRepository(): Promise<SupabaseRepository> {
 export function resetSupabaseRepository(): void {
   repositoryInstance = null;
 }
+

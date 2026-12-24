@@ -1,5 +1,5 @@
 /**
- * Middleware — Saathi
+ * Middleware — MediMind
  * Rate limiting and locale handling
  */
 

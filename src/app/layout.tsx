@@ -1,40 +1,47 @@
 import type { Metadata, Viewport } from 'next';
-import { Atkinson_Hyperlegible, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Sans, Newsreader, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 
-const atkinson = Atkinson_Hyperlegible({
+const instrument = Instrument_Sans({
   subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-atkinson',
+  weight: ['400', '500', '600'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-display',
   display: 'swap',
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains',
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Saathi — Elderly Medication Companion',
-  description: 'Saathi helps elders manage medications by understanding why doses are missed, converting doctor notes, and planning for fasting days.',
+  title: 'MediMind — Elderly Medication Companion',
+  description: 'MediMind helps elders manage medications by understanding why doses are missed, converting doctor notes, and planning for fasting days.',
   keywords: ['elderly care', 'medication adherence', 'health', 'accessibility', 'caregiver'],
-  authors: [{ name: 'Saathi Team' }],
-  creator: 'Saathi',
-  publisher: 'Saathi',
+  authors: [{ name: 'MediMind Team' }],
+  creator: 'MediMind',
+  publisher: 'MediMind',
   robots: 'index, follow',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://saathi.app',
-    title: 'Saathi — Elderly Medication Companion',
+    url: 'https://medimind.app',
+    title: 'MediMind — Elderly Medication Companion',
     description: 'Understanding why elders miss doses, not just that they did.',
-    siteName: 'Saathi',
+    siteName: 'MediMind',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Saathi — Elderly Medication Companion',
+    title: 'MediMind — Elderly Medication Companion',
     description: 'Understanding why elders miss doses, not just that they did.',
   },
   verification: {
@@ -61,7 +68,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${atkinson.variable} ${jetbrains.variable} h-full antialiased text-base`}
+      className={`${instrument.variable} ${newsreader.variable} ${jetbrains.variable} h-full antialiased text-base`}
       suppressHydrationWarning
     >
       <head>

@@ -1,0 +1,35 @@
+<svg width="1280" height="720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#0f172a"/>
+  <rect x="0" y="0" width="1280" height="80" fill="#1e293b"/>
+  <text x="40" y="52" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MediMind</text>
+  <text x="320" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">From Missed Dose to Resolved Barrier</text>
+  <text x="700" y="52" font-family="system-ui, sans-serif" font-size="16" fill="#94a3b8">SYNAPHEX 2026 • AI in Healthcare</text>
+
+  <!-- Hero Section -->
+  <rect x="40" y="140" width="1200" height="420" fill="#1e293b" rx="16"/>
+  <text x="80" y="200" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#ffffff">Reminders solve forgetting.</text>
+  <text x="80" y="245" font-family="system-ui, sans-serif" font-size="40" font-weight="800" fill="#38bdf8">MediMind solves why elders miss medicines.</text>
+  <text x="80" y="295" font-family="system-ui, sans-serif" font-size="20" fill="#cbd5e1">Barrier-resolution engine for elderly medication adherence — not just another alarm.</text>
+
+  <!-- Problem card -->
+  <rect x="80" y="340" width="360" height="120" fill="#334155" rx="12"/>
+  <text x="100" y="370" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#f87171">PROBLEM</text>
+  <text x="100" y="398" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Elders miss doses due to cost, fasting, confusion, side effects, swallowing, fear.</text>
+  <text x="100" y="420" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Simple alarms never resolve the reason.</text>
+
+  <!-- Solution card -->
+  <rect x="460" y="340" width="360" height="120" fill="#334155" rx="12"/>
+  <text x="480" y="370" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#38bdf8">SOLUTION</text>
+  <text x="480" y="398" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Voice/text/tap → classifies barrier → cause-specific action.</text>
+  <text x="480" y="420" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Drafts-only AI. Never changes doses.</text>
+
+  <!-- Impact card -->
+  <rect x="840" y="340" width="360" height="120" fill="#334155" rx="12"/>
+  <text x="860" y="370" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#4ade80">IMPACT</text>
+  <text x="860" y="398" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">Fewer missed doses → fewer hospitalizations → healthier elders.</text>
+  <text x="860" y="420" font-family="system-ui, sans-serif" font-size="15" fill="#e2e8f0">WCAG AAA • Hinglish • Offline-first • 64px touch targets.</text>
+
+  <!-- Motion graphics indicator -->
+  <circle cx="640" cy="620" r="40" fill="#38bdf8" opacity="0.6"/>
+  <text x="625" y="628" font-family="system-ui, sans-serif" font-size="14" fill="#0f172a" font-weight="700">▶</text>
+</svg>

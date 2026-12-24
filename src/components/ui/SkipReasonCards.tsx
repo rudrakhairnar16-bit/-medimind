@@ -1,5 +1,5 @@
 /**
- * SkipReasonCards — Saathi UI Component
+ * SkipReasonCards — MediMind UI Component
  * 7 large picture cards with text for tap-based skip reason selection
  * Alternative to voice/text input for elders
  */

@@ -1,5 +1,5 @@
 /**
- * In-Memory Rate Limiter — Saathi
+ * In-Memory Rate Limiter — MediMind
  * Per-IP rate limiting for AI routes. Swap for Redis/Upstash at scale.
  */
 

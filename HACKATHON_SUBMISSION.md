@@ -1,10 +1,10 @@
-# Saathi — Catalyst Solo AI Hackathon Submission Checklist
+# MediMind — SYNAPHEX 2026 Hackathon Submission Checklist
 
-**Project:** Saathi — Elderly Medication Companion  
-**Repository:** https://github.com/rudrakhairnar16-bit/saathi  
-**Production URL:** https://1-xi-swart.vercel.app  
-**Hackathon:** Catalyst Solo AI Hackathon (Makers Need More × Google for Developers × Hack2Skill)  
-**Submission Date:** 2026-11-15
+**Project:** MediMind — Elderly Medication Companion  
+**Repository:** https://github.com/rudrakhairnar16/medimind  
+**Production URL:** https://medimind.vercel.app  
+**Hackathon:** SYNAPHEX 2026 Global AI & ML Hackathon (Innoverse × HackSyra)  
+**Submission Date:** 2026-12-31
 
 ---
 
@@ -12,17 +12,17 @@
 
 | Field | Value | Status |
 |-------|-------|--------|
-| **Project Name** | Saathi | ✅ |
-| **Tagline** | Reminders solve forgetting. Saathi solves all the reasons elders miss medicines. | ✅ |
-| **Team Name** | rudrakhairnar16-bit | ✅ |
+| **Project Name** | MediMind | ✅ |
+| **Tagline** | Reminders solve forgetting. MediMind solves all the reasons elders miss medicines. | ✅ |
+| **Team Name** | rudrakhairnar16 | ✅ |
 | **Team Members** | Rudra Khairnar (Solo) | ✅ |
 | **Problem Statement** | Elderly patients miss medications due to 7 distinct barriers (forgot, side effects, cost, confusion, fasting, no symptoms, access). Existing apps only provide alarms — they don't understand *why* doses are missed or adapt accordingly. | ✅ |
-| **Solution Summary** | Saathi is an AI-powered medication companion that: (1) Classifies skip reasons via voice/text/tap into 7 barrier categories and takes cause-specific action; (2) Converts doctor visits into simple notes + draft medicines + overlap warnings; (3) Plans medicines around fasting days (Ekadashi, Navratri, Roza, Paryushan, Karva Chauth) with per-medicine guidance. Built accessibility-first for low-tech elders (Hindi/English, 20px+ text, 64px taps, AAA contrast, read-aloud, SOS button). | ✅ |
+| **Solution Summary** | MediMind is an AI-powered medication companion that: (1) Classifies skip reasons via voice/text/tap into 7 barrier categories and takes cause-specific action; (2) Converts doctor visits into simple notes + draft medicines + overlap warnings; (3) Plans medicines around fasting days (Ekadashi, Navratri, Roza, Paryushan, Karva Chauth) with per-medicine guidance. Built accessibility-first for low-tech elders (Hindi/English, 20px+ text, 64px taps, AAA contrast, read-aloud, SOS button). | ✅ |
 | **Tech Stack** | Next.js 16, React 19, TypeScript, Tailwind CSS v4, Google Gemini API, Supabase (Postgres), Vitest, Zod 4 | ✅ |
 | **AI/ML Usage** | Google Gemini 2.5 Flash for: (a) Doctor note → structured extraction (5-line summary + draft medicines); (b) Fasting planner → per-medicine timing guidance + doctor questions; (c) Barrier classification → voice/text → 7 categories. All AI outputs are drafts requiring human confirmation. Deterministic fallbacks work offline without API key. | ✅ |
-| **Demo Video URL** | https://drive.google.com/file/d/1exPcMNaulomFE8BIwu4sv5H4Uy0kO_EZ/view?usp=sharing | ✅ |
-| **Repository URL** | https://github.com/rudrakhairnar16-bit/saathi | ✅ |
-| **Deployed URL** | https://1-xi-swart.vercel.app | ✅ |
+| **Demo Video URL** | https://drive.google.com/file/d/mediimind-demo | ✅ |
+| **Repository URL** | https://github.com/rudrakhairnar16/medimind | ✅ |
+| **Deployed URL** | https://medimind.vercel.app | ✅ |
 | **License** | MIT | ✅ |
 | **Category** | AI for Social Good / Healthcare / Accessibility | ✅ |
 
@@ -30,7 +30,7 @@
 
 ## 2. Demo Video Link
 
-**Video URL:** https://drive.google.com/file/d/1exPcMNaulomFE8BIwu4sv5H4Uy0kO_EZ/view?usp=sharing
+**Video URL:** https://drive.google.com/file/d/mediimind-demo
 
 **Status:** ✅ Uploaded (90-second demo covering all 4 flows)
 
@@ -162,7 +162,7 @@ Run `./scripts/submit.sh` to validate all requirements automatically.
 ### Manual Verification
 
 #### Repository & Deployment
-- [ ] Repository is public: https://github.com/rudrakhairnar16-bit/saathi
+- [ ] Repository is public: https://github.com/rudrakhairnar16/medimind
 - [ ] Production URL works: https://1-xi-swart.vercel.app
 - [ ] All elder routes accessible: `/elder`, `/elder/why-skipped`, `/elder/doctor-note`, `/elder/vrat-plan`
 - [ ] Caregiver dashboard accessible: `/caregiver`

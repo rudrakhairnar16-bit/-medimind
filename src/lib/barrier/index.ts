@@ -1,5 +1,5 @@
 /**
- * Barrier Engine Barrel Export — Saathi
+ * Barrier Engine Barrel Export — MediMind
  */
 
 export * from './types';

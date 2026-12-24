@@ -1,5 +1,5 @@
 /**
- * Build Fasting Plan — Saathi Vrat-Roza-Tyohar Planner
+ * Build Fasting Plan — MediMind Vrat-Roza-Tyohar Planner
  * Pure function: given occasion and medicines, returns a draft fasting plan.
  * AI CANNOT lower risk levels set by deterministic rules.
  */

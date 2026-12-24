@@ -1,5 +1,5 @@
 /**
- * ContrastToggle — Saathi UI Component
+ * ContrastToggle — MediMind UI Component
  * High contrast mode toggle (WCAG AAA) persisted in localStorage
  */
 
@@ -8,23 +8,20 @@
 import { useEffect, useState } from 'react';
 import { BigButton } from './BigButton';
 
-const STORAGE_KEY = 'saathi_high_contrast';
+const STORAGE_KEY = 'medimind_high_contrast';
 
 export function ContrastToggle({ language = 'en' }: { language?: 'en' | 'hi' }) {
-  const [highContrast, setHighContrast] = useState(false);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored === 'true') {
-        setHighContrast(true);
+  const [highContrast, setHighContrast] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === 'true';
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
     }
-  }, []);
+    return false;
+  });
+  const [mounted] = useState(typeof window !== 'undefined');
 
   useEffect(() => {
     if (!mounted) return;

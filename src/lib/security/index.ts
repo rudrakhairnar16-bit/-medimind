@@ -1,5 +1,5 @@
 /**
- * Security Module Barrel Export — Saathi
+ * Security Module Barrel Export — MediMind
  */
 
 export * from './env';

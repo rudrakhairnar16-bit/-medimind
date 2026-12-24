@@ -1,5 +1,5 @@
 /**
- * Translation Service — Saathi
+ * Translation Service — MediMind
  * Uses Google Translate API (via unofficial endpoint) for dynamic content translation.
  * Static UI strings should use the messages system in @/lib/messages.
  */
@@ -49,7 +49,7 @@ class TranslationService {
       const response = await fetch(`${GOOGLE_TRANSLATE_URL}?${params}`, {
         method: 'GET',
         headers: {
-          'User-Agent': 'Mozilla/5.0 (compatible; Saathi/1.0)',
+          'User-Agent': 'Mozilla/5.0 (compatible; MediMind/1.0)',
         },
         signal: controller.signal,
       });

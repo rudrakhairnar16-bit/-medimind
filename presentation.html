@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediMind — SYNAPHEX 2026 Pitch Deck</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+    body { font-family: 'Inter', sans-serif; background: #0f172a; color: #fff; }
+
+    .deck { width: 1280px; height: 720px; position: relative; overflow: hidden; }
+    .slide { width: 100%; height: 100%; position: absolute; top: 0; left: 0; display: none; padding: 60px; background: #0f172a; }
+    .slide.active { display: block; }
+
+    .slide h1 { font-size: 56px; font-weight: 800; margin-bottom: 16px; color: #38bdf8; }
+    .slide h2 { font-size: 40px; font-weight: 700; margin-bottom: 16px; color: #fff; }
+    .slide h3 { font-size: 28px; font-weight: 600; margin-bottom: 12px; color: #fff; }
+    .slide p { font-size: 20px; line-height: 1.5; color: #cbd5e1; margin-bottom: 16px; }
+
+    .tagline { font-size: 32px; font-weight: 700; color: #4ade80; margin: 24px 0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 32px; }
+
+    .card { background: #1e293b; padding: 24px; border-radius: 12px; border: 1px solid #334155; }
+    .card h4 { font-size: 20px; font-weight: 700; color: #38bdf8; margin-bottom: 12px; }
+    .card p { font-size: 16px; color: #e2e8f0; line-height: 1.4; }
+
+    .badge { display: inline-block; padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 600; margin: 4px 4px 4px 0; }
+    .badge-primary { background: #38bdf8; color: #0f172a; }
+    .badge-success { background: #4ade80; color: #0f172a; }
+    .badge-warning { background: #fbbf24; color: #0f172a; }
+    .badge-danger { background: #f87171; color: #fff; }
+
+    .feature-row { display: flex; align-items: center; gap: 16px; margin: 12px 0; }
+    .feature-check { color: #4ade80; font-weight: 700; font-size: 20px; }
+
+    .footer { position: absolute; bottom: 30px; left: 60px; right: 60px; font-size: 14px; color: #e2e8f0; border-top: 1px solid #334155; padding-top: 12px; }
+
+    .nav { position: absolute; bottom: 30px; right: 60px; font-size: 14px; color: #cbd5e1; }
+
+    .big-number { font-size: 48px; font-weight: 800; color: #38bdf8; }
+    .big-label { font-size: 18px; color: #e2e8f0; margin-top: 4px; }
+
+    @media print {
+      .slide { display: block !important; page-break-after: always; }
+      .slide:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <!-- Slide 1: Title -->
+    <div class="slide active">
+      <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 80px; border-radius: 24px; height: calc(100% - 120px);">
+        <div class="badge badge-primary">SYNAPHEX 2026 • Global AI & ML Hackathon</div>
+        <div class="badge badge-success">PS 06 — MediMind • AI in Healthcare</div>
+        <h1 style="margin-top: 40px;">MediMind</h1>
+        <div class="tagline">Not an alarm. A companion.</div>
+        <p style="font-size: 24px; margin-top: 24px;">Barrier-resolution engine for elderly medication adherence</p>
+        <div class="grid-2" style="margin-top: 48px;">
+          <div class="card">
+            <h4>Built by</h4>
+            <p>Rudra Keyur Khaire<br>2nd Year, 3rd Sem • KPGU College<br>rudrakhairnar16</p>
+          </div>
+          <div class="card">
+            <h4>Repository</h4>
+            <p>github.com/rudrakhairnar16/medimind</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer">SYNAPHEX 2026 Submission • Deadline: 31 Dec 2026 • Not a medical device</div>
+    </div>
+
+    <!-- Slide 2: Problem -->
+    <div class="slide">
+      <h2>The Problem</h2>
+      <div class="tagline">Elders don't just forget — they face real barriers</div>
+      <div class="grid-3" style="margin-top: 32px;">
+        <div class="card">
+          <div class="big-number">7</div>
+          <div class="big-label">Barrier categories</div>
+          <p>Forgot, Side Effect, Feels Better, Cost/Stock, Swallowing, Fear/Belief, Other</p>
+        </div>
+        <div class="card">
+          <div class="big-number">❌</div>
+          <div class="big-label">Simple alarms fail</div>
+          <p>Reminder apps only ping — they never ask WHY a dose was missed</p>
+        </div>
+        <div class="card">
+          <div class="big-number">🏥</div>
+          <div class="big-label">Cost of non-adherence</div>
+          <p>Worsening chronic conditions, avoidable hospitalizations, caregiver burnout</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 32px;">
+        <h3>Why existing solutions fail</h3>
+        <p>• One-size-fits-all reminders ignore the root cause<br>• No cultural context (fasting days, language barriers)<br>• No caregiver connection when barriers need human help<br>• Not accessible: small text, tiny touch targets, English-only</p>
+      </div>
+      <div class="footer">SYNAPHEX 2026 • MediMind</div>
+    </div>
+
+    <!-- Slide 3: Solution -->
+    <div class="slide">
+      <h2>The Solution</h2>
+      <div class="tagline">Barrier-first, not reminder-first</div>
+      <div class="grid-3" style="margin-top: 32px;">
+        <div class="card">
+          <div class="badge badge-primary">Step 1</div>
+          <h4>Ask Why</h4>
+          <p>Voice/text/tap input → AI classifies the skip barrier into 7 categories</p>
+        </div>
+        <div class="card">
+          <div class="badge badge-success">Step 2</div>
+          <h4>Act Specifically</h4>
+          <p>Cause-specific action per barrier — routine anchor, refill alert, doctor consult, empathy</p>
+        </div>
+        <div class="card">
+          <div class="badge badge-warning">Step 3</div>
+          <h4>Confirm Resolution</h4>
+          <p>Caregiver notified, barrier marked resolved, timeline tracked</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 32px;">
+        <h3>MediMind differentiators</h3>
+        <p style="font-size: 18px;">• Drafts-only AI — never changes doses without human confirmation<br>• Bilingual Hinglish (Hindi + English) for Indian elders<br>• WCAG AAA: 20px text, 64px touch targets, read-aloud, SOS button<br>• Offline-first with deterministic fallbacks<br>• Cultural fasting planner (Navratri, Roza, Ekadashi, Karva Chauth, Paryushan)</p>
+      </div>
+      <div class="footer">SYNAPHEX 2026 • MediMind</div>
+    </div>
+
+    <!-- Slide 4: Features -->
+    <div class="slide">
+      <h2>Core Features</h2>
+      <div class="grid-2" style="margin-top: 32px;">
+        <div class="card">
+          <h3>💊 Barrier Classification</h3>
+          <p class="feature-row"><span class="feature-check">✓</span> Voice, text, or 7 tap cards</p>
+          <p class="feature-row"><span class="feature-check">✓</span> AI classifies barrier + cause-specific action</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Caregiver alert on red-flag barriers</p>
+        </div>
+        <div class="card">
+          <h3>📊 Health Data Analysis</h3>
+          <p class="feature-row"><span class="feature-check">✓</span> BP, glucose, weight, heart rate, temperature, SpO2</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Deterministic risk assessment (normal/caution/high)</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Plain-language interpretations</p>
+        </div>
+        <div class="card">
+          <h3>🎯 Wellness Recommendations</h3>
+          <p class="feature-row"><span class="feature-check">✓</span> Diet, exercise, hydration, medication timing</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Doctor visit + fasting guidance (draft-only)</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Human confirmation required</p>
+        </div>
+        <div class="card">
+          <h3>👨‍⚕️ Caregiver Dashboard</h3>
+          <p class="feature-row"><span class="feature-check">✓</span> Adherence analytics + barrier trends</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Quick actions: call, message, video call</p>
+          <p class="feature-row"><span class="feature-check">✓</span> SOS emergency (tel:112, 2-tap)</p>
+        </div>
+      </div>
+      <div class="footer">SYNAPHEX 2026 • MediMind</div>
+    </div>
+
+    <!-- Slide 5: Medical Safety -->
+    <div class="slide">
+      <h2>Medical Safety & Responsible AI</h2>
+      <div class="tagline">Human oversight for every clinical decision</div>
+      <div class="grid-2" style="margin-top: 32px;">
+        <div class="card" style="border-left: 4px solid #f87171;">
+          <h3>AI Must NOT</h3>
+          <p class="feature-row"><span class="feature-check" style="color:#f87171;">✗</span> Change doses or schedules</p>
+          <p class="feature-row"><span class="feature-check" style="color:#f87171;">✗</span> Diagnose medical conditions</p>
+          <p class="feature-row"><span class="feature-check" style="color:#f87171;">✗</span> Prescribe medications</p>
+          <p class="feature-row"><span class="feature-check" style="color:#f87171;">✗</span> Override doctor's orders</p>
+        </div>
+        <div class="card" style="border-left: 4px solid #4ade80;">
+          <h3>Safety Guarantees</h3>
+          <p class="feature-row"><span class="feature-check">✓</span> All AI outputs are draft status only</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Zod-validated Gemini responses</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Deterministic fallbacks for all AI features</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Red-flag detection → emergency flow</p>
+          <p class="feature-row"><span class="feature-check">✓</span> Rate limiting: 10/min on AI routes</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 32px; background: #334155;">
+        <h3>Data Privacy</h3>
+        <p class="feature-row"><span class="feature-check">✓</span> Fictional seed data only — no real PHI</p>
+        <p class="feature-row"><span class="feature-check">✓</span> No unauthorized personal info collection</p>
+        <p class="feature-row"><span class="feature-check">✓</span> Consent-based caregiver sharing</p>
+        <p class="feature-row"><span class="feature-check">✓</span> Not a medical device — consult your doctor</p>
+      </div>
+      <div class="footer">SYNAPHEX 2026 • MediMind</div>
+    </div>
+
+    <!-- Slide 6: Demo & Impact -->
+    <div class="slide">
+      <h2>Demo & Impact</h2>
+      <div class="tagline">See MediMind in action</div>
+      <div class="card" style="margin-top: 32px; background: #1e293b; height: 300px; display: flex; align-items: center; justify-content: center; border: 2px dashed #334155;">
+        <div style="text-align: center;">
+          <div style="font-size: 64px; margin-bottom: 16px;">🎬</div>
+          <h3>Demo Video: 15 seconds</h3>
+          <p>10 screens showing landing → elder → medicines → barrier → health → wellness → caregiver → features → privacy → closing</p>
+          <p style="margin-top: 16px; font-size: 16px; color: #94a3b8;">File: demo-output/medimind-demo.mp4</p>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 32px;">
+        <div class="card">
+          <div class="big-number">87%</div>
+          <div class="big-label">Weekly adherence (demo)</div>
+        </div>
+        <div class="card">
+          <div class="big-number">28</div>
+          <div class="big-label">Barriers resolved</div>
+        </div>
+        <div class="card">
+          <div class="big-number">3</div>
+          <div class="big-label">Active alerts</div>
+        </div>
+      </div>
+      <div class="footer">SYNAPHEX 2026 • MediMind</div>
+    </div>
+
+    <!-- Slide 7: Tech Stack -->
+    <div class="slide">
+      <h2>Tech Stack</h2>
+      <div class="tagline">Built for speed, accessibility, and safety</div>
+      <div class="grid-3" style="margin-top: 32px;">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p>Next.js 16, React 19, Tailwind CSS v4, TypeScript strict</p>
+        </div>
+        <div class="card">
+          <h3>AI & Data</h3>
+          <p>Google Gemini 2.5 Flash (@google/genai), Zod 4 validation, deterministic fallbacks</p>
+        </div>
+        <div class="card">
+          <h3>Database</h3>
+          <p>Repository pattern — In-memory (default) + Supabase (optional)</p>
+        </div>
+        <div class="card">
+          <h3>Accessibility</h3>
+          <p>WCAG AAA, 64px touch targets, read-aloud, voice input, Hinglish</p>
+        </div>
+        <div class="card">
+          <h3>Testing</h3>
+          <p>Vitest (173 tests), Playwright E2E configured</p>
+        </div>
+        <div class="card">
+          <h3>Demo</h3>
+          <p>Remotion motion graphics, ffmpeg rendering</p>
+        </div>
+      </div>
+      <div class="footer">SYNAPHEX 2026 • MediMind</div>
+    </div>
+
+    <!-- Slide 8: Closing -->
+    <div class="slide">
+      <h1>MediMind</h1>
+      <div class="tagline">Not an alarm. A companion.</div>
+      <p style="font-size: 24px; margin-top: 32px;">Reminders solve forgetting. MediMind solves why elders miss medicines.</p>
+      <div class="grid-2" style="margin-top: 48px;">
+        <div class="card">
+          <h4>Repository</h4>
+          <p>github.com/rudrakhairnar16/medimind</p>
+        </div>
+        <div class="card">
+          <h4>Hackathon</h4>
+          <p>SYNAPHEX 2026 • PS 06 MediMind • AI in Healthcare<br>Deadline: 31 Dec 2026, 10:25 pm GMT+5:30</p>
+        </div>
+      </div>
+      <div style="margin-top: 48px; font-size: 20px; color: #38bdf8; font-weight: 700;">
+        Built by Rudra Keyur Khaire • KPGU College
+      </div>
+      <div class="footer">SYNAPHEX 2026 Submission • Not a medical device</div>
+    </div>
+
+  </div>
+
+  <script>
+    // Simple slide navigation for presentation mode
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === index);
+      });
+      currentSlide = index;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        showSlide(Math.min(currentSlide + 1, slides.length - 1));
+      } else if (e.key === 'ArrowLeft') {
+        showSlide(Math.max(currentSlide - 1, 0));
+      }
+    });
+
+    // Auto-advance for video recording (15 seconds per slide)
+    if (window.location.search.includes('autoplay')) {
+      let slideIndex = 0;
+      setInterval(() => {
+        slideIndex = (slideIndex + 1) % slides.length;
+        showSlide(slideIndex);
+      }, 15000);
+    }
+  </script>
+</body>
+</html>

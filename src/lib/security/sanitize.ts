@@ -1,5 +1,5 @@
 /**
- * Input Sanitization — Saathi
+ * Input Sanitization — MediMind
  * Strips control characters, enforces length limits, prevents injection.
  */
 

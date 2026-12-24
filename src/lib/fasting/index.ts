@@ -1,5 +1,5 @@
 /**
- * Fasting Planner Barrel Export — Saathi
+ * Fasting Planner Barrel Export — MediMind
  */
 
 export * from './rules';

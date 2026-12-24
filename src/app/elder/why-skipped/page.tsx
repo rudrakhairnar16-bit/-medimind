@@ -1,11 +1,12 @@
 /**
- * Why Skipped Flow — Saathi
+ * Why Skipped Flow — MediMind
  * Voice + Text + 7 Tap Cards for skip reason
  */
 
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import type { MMSpeechRecognition, MMSpeechRecognitionErrorEvent, MMSpeechRecognitionEvent, MMSpeechRecognitionStatic } from '@/types/speech-recognition';
 import Link from 'next/link';
 import { BigButton, SkipReasonCards } from '@/components/ui';
 import { useElderContext } from '../layout';
@@ -34,7 +35,10 @@ export default function WhySkipped() {
   const [selectedReason, setSelectedReason] = useState<SkipReason | null>(null);
   const [customText, setCustomText] = useState('');
   const [listening, setListening] = useState(false);
-  const [recognition, setRecognition] = useState<SpeechRecognition | null>(null);
+  const recognitionRef = useRef<MMSpeechRecognition | null>(null);
+  const [recognitionAvailable, setRecognitionAvailable] = useState(
+    typeof window !== 'undefined' && ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)
+  );
   const [voiceError, setVoiceError] = useState(false);
   const [action, setAction] = useState<SkipReasonAction | null>(null);
   const [redFlag, setRedFlag] = useState(false);
@@ -44,14 +48,15 @@ export default function WhySkipped() {
 
   // Initialize speech recognition
   useEffect(() => {
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-      const SpeechRecognition = (window as Window & { SpeechRecognition: any; webkitSpeechRecognition: any }).SpeechRecognition || (window as Window & { SpeechRecognition: any; webkitSpeechRecognition: any }).webkitSpeechRecognition;
+    if (typeof window !== 'undefined' && ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      const SpeechRecognition = (window.SpeechRecognition || window.webkitSpeechRecognition) as MMSpeechRecognitionStatic | undefined;
+      if (!SpeechRecognition) return;
       const rec = new SpeechRecognition();
       rec.lang = language === 'hi' ? 'hi-IN' : 'en-IN';
       rec.continuous = false;
       rec.interimResults = true;
 
-      rec.onresult = (event: SpeechRecognitionEvent) => {
+      rec.onresult = (event: MMSpeechRecognitionEvent) => {
         let transcript = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           transcript += event.results[i][0].transcript;
@@ -59,7 +64,7 @@ export default function WhySkipped() {
         setCustomText(transcript);
       };
 
-      rec.onerror = (event: SpeechRecognitionErrorEvent) => {
+      rec.onerror = (_event: MMSpeechRecognitionErrorEvent) => {
         setListening(false);
         // Show fallback prompt on any error (no mic, permission denied, network, etc.)
         if (!customText.trim()) {
@@ -78,21 +83,21 @@ export default function WhySkipped() {
         }
       };
 
-      setRecognition(rec);
+      recognitionRef.current = rec;
     }
   }, [language]);
 
   const startListening = () => {
-    if (recognition && !listening) {
+    if (recognitionRef.current && !listening) {
       setCustomText('');
-      recognition.start();
+      recognitionRef.current.start();
       setListening(true);
     }
   };
 
   const stopListening = () => {
-    if (recognition && listening) {
-      recognition.stop();
+    if (recognitionRef.current && listening) {
+      recognitionRef.current.stop();
       setListening(false);
     }
   };
@@ -212,7 +217,7 @@ export default function WhySkipped() {
               fullWidth
               onClick={listening ? stopListening : startListening}
               icon={<span style={{ fontSize: '1.5em' }}>{listening ? '🔴' : '🎤'}</span>}
-              disabled={!recognition}
+              disabled={!recognitionAvailable}
             >
               {listening
                 ? getMessage('whySkippedListening', language)

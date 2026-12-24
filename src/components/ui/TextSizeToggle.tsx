@@ -1,5 +1,5 @@
 /**
- * TextSizeToggle — Saathi UI Component
+ * TextSizeToggle — MediMind UI Component
  * A / A+ / A++ text size control persisted in localStorage
  */
 
@@ -28,24 +28,27 @@ const SIZE_TOOLTIPS: Record<TextSize, { en: string; hi: string }> = {
   large: { en: 'Largest text', hi: 'सबसे बड़ा टेक्स्ट' },
 };
 
-const STORAGE_KEY = 'saathi_text_size';
+const STORAGE_KEY = 'medimind_text_size';
+
+function isTextSize(value: string | null): value is TextSize {
+  return value === 'small' || value === 'medium' || value === 'large';
+}
 
 export function TextSizeToggle({ language = 'en' }: { language?: 'en' | 'hi' }) {
-  const [size, setSize] = useState<TextSize>('small');
-  const [mounted, setMounted] = useState(false);
-
-  // Load from localStorage on mount
-  useEffect(() => {
-    setMounted(true);
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY) as TextSize | null;
-      if (stored && SIZE_CLASSES[stored]) {
-        setSize(stored);
+  const [size, setSize] = useState<TextSize>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (isTextSize(stored)) {
+          return stored;
+        }
+      } catch {
+        // localStorage not available
       }
-    } catch {
-      // localStorage not available
     }
-  }, []);
+    return 'small';
+  });
+  const [mounted] = useState(typeof window !== 'undefined');
 
   // Apply to document and save
   useEffect(() => {
