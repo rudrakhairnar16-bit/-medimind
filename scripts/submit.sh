@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Saathi — Hackathon Pre-Submission Validation Script
+# MediMind — Hackathon Pre-Submission Validation Script
 # Run: ./scripts/submit.sh
 # Exit codes: 0 = all pass, 1 = failures detected
 
@@ -45,7 +45,7 @@ section() {
 # Start validation
 echo -e "${BLUE}"
 echo "╔═══════════════════════════════════════════════════════════════╗"
-echo "║  Saathi — Catalyst Solo AI Hackathon Pre-Submit Validation  ║"
+echo "║  MediMind — SYNAPHEX 2026 Hackathon Pre-Submit Validation  ║"
 echo "╚═══════════════════════════════════════════════════════════════╝"
 echo -e "${NC}"
 
@@ -349,7 +349,7 @@ section "9. URLs & Deployment References"
 
 # Check README has correct URLs
 if [[ -f "README.md" ]]; then
-    if grep -q "rudrakhairnar16-bit/saathi" README.md; then
+    if grep -q "rudrakhairnar16/medimind" README.md; then
         check_pass "README references correct GitHub repo"
     else
         check_fail "README missing GitHub repo reference"

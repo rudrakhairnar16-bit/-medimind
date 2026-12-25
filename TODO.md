@@ -1,4 +1,4 @@
-# Saathi - Autonomous Build Checklist
+# MediMind - Autonomous Build Checklist
 
 ## Milestone 0: Project Scaffold & Config
 - [ ] 0.1 Initialize Next.js 16 (App Router, TS strict, Tailwind v4, ESLint, src/, @/* alias)
@@ -51,7 +51,7 @@
 
 ## Milestone 7: Elder UI (Accessibility-First)
 - [ ] 7.1 Layout: (elder) route group with providers
-- [ ] 7.2 Home: 3 big buttons (Take Medicine, Talk to Saathi, I Need Help) + sticky SOS
+- [ ] 7.2 Home: 3 big buttons (Take Medicine, Talk to MediMind, I Need Help) + sticky SOS
 - [ ] 7.3 Medicine list: Big Taken/Skipped buttons, undo, read-aloud
 - [ ] 7.4 Why-skipped flow: voice + text + 7 tap cards, shows action
 - [ ] 7.5 Doctor note: paste/dictate -> 5 lines + draft medicines + overlap warnings

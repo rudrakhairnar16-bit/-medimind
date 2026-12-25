@@ -3,13 +3,13 @@
 It was an exciting opportunity to turn ideas into reality, explore innovative solutions, and challenge myself to build something meaningful.
 
 💡 *My Project:*
-**Saathi** — Elderly Medication Companion
+**MediMind** — Elderly Medication Companion
 
 🔍 *Problem Statement:*
 Elderly Care & Medication Management Platform
 
 🛠️ *What I Built:*
-**Saathi** (Hindi for "companion") goes beyond simple pill alarms. It understands *why* elders miss doses — not just forgetting, but 7 distinct reasons: side effects, feeling better, cost/stock issues, swallowing difficulty, fear/beliefs, and more.
+**MediMind** (Hindi for "companion") goes beyond simple pill alarms. It understands *why* elders miss doses — not just forgetting, but 7 distinct reasons: side effects, feeling better, cost/stock issues, swallowing difficulty, fear/beliefs, and more.
 
 **Three AI-powered pillars:**
 1. **Kyun Chhoda? (Why Skipped?)** — Voice/text/tap input → AI classifies barrier → Specific action per reason (routine anchoring, doctor alerts, refill reminders, empathy responses)
@@ -29,7 +29,7 @@ Elderly Care & Medication Management Platform
 Next.js 16 (App Router) • React 19 • TypeScript (strict) • Tailwind CSS v4 • Google Gemini AI (@google/genai) • Supabase (PostgreSQL) • Zod validation • Vitest (130 tests) • Vercel (deploy)
 
 📌 *Project Demo:* https://1-xi-swart.vercel.app
-📌 *GitHub Repository:* https://github.com/rudrakhairnar16-bit/saathi
+📌 *GitHub Repository:* https://github.com/rudrakhairnar16/medimind
 📌 *Demo Video:* https://drive.google.com/file/d/1exPcMNaulomFE8BIwu4sv5H4Uy0kO_EZ/view?usp=sharing
 
 < Make sure to tag *@MnM* manually in your post so the official organisation page gets notified. >

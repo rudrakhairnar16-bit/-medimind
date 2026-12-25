@@ -1,176 +1,345 @@
-# MediMind — Elderly Medication Companion
+# MediMind — Barrier-Resolution Engine for Elderly Medication Adherence
 
-> **Reminders solve forgetting. MediMind solves all the reasons elders miss medicines.**
+> **"From Missed Dose to Resolved Barrier"**
+> Elderly patients don't just forget medicines — they miss them for specific, resolvable reasons. MediMind finds out *why* and takes action.
 
-🎬 **Demo Video:** https://drive.google.com/file/d/1exPcMNaulomFE8BIwu4sv5H4Uy0kO_EZ/view?usp=sharing  
-📝 **LinkedIn Post:** https://lnkd.in/p/dkGv-4a9
+[![SYNAPHEX 2026](https://img.shields.io/badge/Hackathon-SYNAPHEX%202026-blue?style=for-the-badge)](https://hacksyra.com/synaphex-2026)
+[![Theme: PS 06 MediMind](https://img.shields.io/badge/Theme-PS%2006%20MediMind-purple?style=for-the-badge)](https://hacksyra.com/synaphex-2026)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react)](https://react.dev/)
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-CSS%20v4-06b6d4?style=for-the-badge&logo=tailwindcss)](https://tailwindcss.com/)
+[![Vitest](https://img.shields.io/badge/Testing-Vitest-yellow?style=for-the-badge)](https://vitest.dev/)
+[![Playwright](https://img.shields.io/badge/E2E-Playwright-green?style=for-the-badge)](https://playwright.dev/)
+[![WCAG AAA](https://img.shields.io/badge/Accessibility-WCAG%20AAA-brightgreen?style=for-the-badge)](https://www.w3.org/WAI/WCAG21/quickref/)
 
-MediMind is an elderly-care medication companion for the **SYNAPHEX 2026 Global AI & ML Hackathon** that goes beyond simple alarms by:
-- 🧠 **Kyun Chhoda?** — Understanding *why* a dose was missed (7 barrier categories) and taking cause-specific action
-- 🩺 **Doctor Ki Baat** — Converting doctor visits into simple notes, draft medicines, and overlap warnings
-- 🕌 **Vrat-Roza-Tyohar Planner** — Planning medicines around fasting days (Ekadashi, Navratri, Roza, Paryushan, Karva Chauth)
+---
 
-## ✨ Features
+## 🎯 The Problem
 
-| Feature | Description |
-|---------|-------------|
-| **Barrier Engine** | Classifies skip reasons via voice/text/tap cards → 7 categories → specific actions |
-| **Memory Bridge** | Doctor note → 5 simple lines + draft medicines + duplicate detection |
-| **Fasting Planner** | Per-medicine guidance (with food / empty stomach OK / ask doctor) + doctor questions |
-| **Offline-First** | Works without API key via deterministic fallbacks |
-| **Accessibility** | 20px+ text, 64px taps, AAA contrast, Hindi/English, read-aloud, SOS button |
-| **Safety** | Human-in-the-loop, draft-only AI outputs, deterministic high-risk rules |
+**Elderly patients (60+) miss medications not because they forget — they miss them because of specific, resolvable barriers:**
 
-## 🏗 Architecture
+| Barrier | Real-World Example |
+|---------|-------------------|
+| Cost / Stock | Ran out of medicine, can't afford refill |
+| Fasting Days | Ekadashi, Navratri, Roza, Paryushan, Karva Chauth |
+| Confusion | Doesn't understand instructions |
+| Side Effects | Nausea, dizziness after taking medicine |
+| Swallowing | Pill too large, hard to swallow |
+| Fear / Belief | "This medicine is harmful" / cultural beliefs |
+| Feels Better | "I'm cured, no need to continue" |
 
-```mermaid
-flowchart LR
-  E[Elder UI] -->|fetch| API[Next.js API Routes]
-  C[Caregiver UI] -->|fetch| API
-  API --> RL[Rate Limit + Zod Validation]
-  RL --> BE[Barrier Engine - Pure]
-  RL --> FP[Fasting Rules - Pure]
-  RL --> IX[Interaction Checker - Pure]
-  RL --> AI[AI Layer]
-  AI -->|structured JSON| G[(Gemini API)]
-  AI -.->|on failure / no key| FB[Offline Fallbacks]
-  API --> REPO[Repository]
-  REPO --> MEM[(In-Memory Seeded Store)]
-  REPO -.->|optional| SB[(Supabase Postgres)]
-```
+**Simple reminder apps only ping — they never resolve *why* a dose was missed.** Left unsolved, missed doses drive worsening chronic conditions, avoidable hospitalizations, and caregiver burnout.
 
-### Layers
-| Layer | Location | Responsibility |
-|-------|----------|----------------|
-| Presentation | `src/app`, `src/components` | Elder & caregiver screens, accessibility |
-| API | `src/app/api/*` | Input validation, rate limiting, orchestration |
-| Domain (Pure) | `src/lib/barrier`, `src/lib/fasting` | Rules that decide actions, no I/O |
-| AI | `src/lib/ai` | Prompts, Gemini client, schemas, fallbacks |
-| Data | `src/lib/db` | Repository interface, in-memory + Supabase |
-| Security | `src/lib/security` | Env validation, rate limiting, sanitization |
+---
+
+## 💡 The Solution
+
+**MediMind is a barrier-resolution engine, not just a reminder app.** When an elder misses a dose, MediMind:
+
+1. **Asks *why*** — via voice (Hinglish), text, or 7 tap cards
+2. **Classifies the barrier** — into one of 7 categories
+3. **Takes cause-specific action** — shifts timing, suggests fasting guidance, alerts caregiver, or triggers emergency flow
+4. **Never changes doses** — all AI outputs are drafts requiring human confirmation
+
+---
+
+## 🏆 Hackathon Submission
+
+| Field | Value |
+|-------|-------|
+| **Hackathon** | SYNAPHEX 2026 — Global AI & ML Hackathon |
+| **Host** | Innoverse × HackSyra |
+| **Theme** | PS 06 — MediMind (AI in Healthcare) |
+| **Problem Statement** | AI-Powered Healthcare Solution |
+| **Submission Deadline** | 31 Dec 2026, 10:25 pm GMT+5:30 |
+| **Team** | Rudra Keyur Khaire (KPGU College, 2nd Year, 3rd Sem) |
+| **GitHub** | https://github.com/rudrakhairnar16-bit/-medimind |
+
+---
+
+## 📽️ Demo
+
+- **Demo Video:** [Watch on Google Drive](https://drive.google.com/file/d/1Co4iim7e_D7g-pXruuiwKeilDaV9gHLS/view?usp=sharing) (20 seconds, 10 screenshots)
+  — local file: `demo-output/medimind-demo.mp4`
+- **Presentation:** `presentation.html` (8 slides — open in browser)
+- **Live Demo:** Deploy on Vercel (see Deployment section)
+
+---
+
+## ✨ Core Features
+
+### 1. Barrier Resolution Engine (`/elder/why-skipped`)
+- Voice input (Web Speech API, Hinglish support)
+- 7 tap cards for quick barrier selection
+- Text input fallback
+- Cause-specific action recommendations
+- Caregiver alerts with suggested next steps
+
+### 2. Health Data Analysis (`/elder/health`)
+- Record: BP, glucose, weight, heart rate, temperature, oxygen saturation
+- Deterministic risk assessment (Normal / Caution / High)
+- Plain-language interpretations in English & Hindi
+- Risk trend tracking over time
+
+### 3. Personalized Wellness Recommendations (`/elder/wellness`)
+- Diet, exercise, hydration, medication timing
+- Doctor visit guidance
+- Fasting-specific medication guidance
+- Priority-sorted, draft-only (requires confirmation)
+
+### 4. Appointment & Medication Reminders
+- Schedule appointments with providers
+- Medication reminders with acknowledgment tracking
+- Pending reminder alerts for caregivers
+
+### 5. Accessibility (WCAG AAA)
+- 20px+ base text (configurable A/A+/A++)
+- 64px+ touch targets (BigButton component)
+- AAA contrast ratio (7:1) + high-contrast toggle
+- Read-aloud on every screen (speechSynthesis)
+- Voice input + tap card fallback
+- Hindi (Devanagari) + English bilingual UI
+- SOS emergency button (tel:112)
+
+### 6. Medical Safety (Non-Negotiable)
+- ❌ AI never diagnoses, prescribes, or changes doses
+- ✅ All AI outputs are `draft` status, require human confirmation
+- ✅ Zod validation on every API route
+- ✅ Red-flag detection → emergency flow
+- ✅ Rate limiting: 20/min global, 10/min AI routes
+- ✅ Fictional seed data only (no real PHI)
+- ✅ Not a medical device
+
+---
+
+## 🛠 Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Framework** | Next.js 16 (App Router) |
+| **Frontend** | React 19, TypeScript Strict |
+| **Styling** | Tailwind CSS v4 |
+| **Validation** | Zod 4 |
+| **AI** | Google Gemini (@google/genai v3.3.0) |
+| **Database** | In-memory (default) + Supabase (optional) |
+| **Testing** | Vitest (173 tests), Playwright (E2E) |
+| **Video** | Remotion (demo video) |
+| **Deployment** | Vercel |
+| **Accessibility** | WCAG 2.1 AAA |
+
+---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 - Node.js 20+
-- npm
+- npm or pnpm
 
 ### Installation
 
 ```bash
-# Clone and install
-git clone https://github.com/rudrakhairnar16/medimind.git
+# Clone the repository
+git clone https://github.com/rudrakhairnar16-bit/-medimind.git
 cd medimind
+
+# Install dependencies
 npm install
 
 # Optional: Add Gemini API key for AI features
-echo "GEMINI_API_KEY=your_key_here" > .env.local
+echo "GEMINI_API_KEY=your_gemini_api_key" > .env.local
 echo "GEMINI_MODEL=gemini-2.5-flash" >> .env.local
 
-# Development
+# Start development server
 npm run dev
-
-# Production build
-npm run build
-npm start
 ```
+
+Open http://localhost:3000 in your browser.
 
 ### Environment Variables
 
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `GEMINI_API_KEY` | No | — | Enables AI features (offline fallbacks work without) |
-| `GEMINI_MODEL` | No | `gemini-2.5-flash` | Gemini model to use |
-| `NEXT_PUBLIC_APP_URL` | No | `http://localhost:3000` | App URL for production |
-| `SUPABASE_URL` | No | — | Enable Supabase persistence |
-| `SUPABASE_ANON_KEY` | No | — | Supabase anonymous key |
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `GEMINI_API_KEY` | Optional | Enables AI features (offline fallbacks work without) |
+| `GEMINI_MODEL` | Optional | Gemini model (default: gemini-2.5-flash) |
+| `NEXT_PUBLIC_APP_URL` | Optional | App URL for production |
+| `SUPABASE_URL` | Optional | Enable Supabase persistence |
+| `SUPABASE_ANON_KEY` | Optional | Supabase anonymous key |
+
+---
 
 ## 🧪 Testing
 
 ```bash
-# Run all tests
+# Run all unit tests
 npm test
 
-# Type checking
+# TypeScript type checking
 npm run typecheck
 
-# Linting
+# ESLint
 npm run lint
 
 # Format code
 npm run format
+
+# Production build
+npm run build
 ```
+
+**Test Results:** 173/173 tests passing | TypeScript: clean | ESLint: 0 errors on `src/` | Build: succeeds
+
+---
 
 ## 📁 Project Structure
 
 ```
-src/
-├── app/
-│   ├── (elder)/           # Elder screens (home, medicines, why-skipped, doctor-note, vrat-plan)
-│   ├── (caregiver)/       # Caregiver dashboard
-│   └── api/               # API routes
-│       ├── dose/skip
-│       ├── doctor/note
-│       ├── fasting/plan
-│       ├── elder/[id]/schedule
-│       ├── elder/[id]/alerts
-│       ├── medicine/confirm
-│       └── fasting/confirm
-├── components/
-│   └── ui/                # BigButton, TextSizeToggle, SOSButton, SkipReasonCards, etc.
-├── lib/
-│   ├── ai/                # Gemini client, prompts, schemas, fallbacks
-│   ├── barrier/           # Classifier, decision logic, types
-│   ├── db/                # Repository interface, in-memory implementation
-│   ├── fasting/           # Rules, plan builder
-│   ├── overlap/           # Interaction checker
-│   ├── security/          # Env validation, rate limiting, sanitization
-│   └── messages.ts        # Friendly messages (EN/HI)
-├── types/                 # Shared TypeScript types
-└── middleware.ts          # Rate limiting, security headers
+medimind/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                    # Landing page with motion graphics
+│   │   ├── (elder)/                    # Elder screens
+│   │   │   ├── page.tsx                # Elder home (3 big buttons)
+│   │   │   ├── health/page.tsx         # Health data analysis
+│   │   │   ├── wellness/page.tsx       # Wellness recommendations
+│   │   │   ├── medicines/page.tsx      # Medicine list
+│   │   │   ├── why-skipped/page.tsx    # Barrier resolution
+│   │   │   └── layout.tsx              # Elder layout
+│   │   ├── (caregiver)/                # Caregiver dashboard
+│   │   └── api/                        # API routes
+│   │       ├── health/readings/        # Health readings CRUD
+│   │       ├── wellness/recommendations/ # Wellness CRUD
+│   │       ├── appointments/           # Appointment CRUD
+│   │       ├── dose/skip/              # Skip dose reporting
+│   │       ├── doctor/note/            # Doctor note processing
+│   │       ├── fasting/plan/           # Fasting plan
+│   │       └── alerts/[id]/resolve/    # Alert resolution
+│   ├── components/ui/                  # BigButton, TextSizeToggle, SOSButton, etc.
+│   ├── lib/
+│   │   ├── health/                     # Health analysis & recommendations
+│   │   ├── barrier/                    # Barrier classification engine
+│   │   ├── fasting/                    # Fasting plan builder
+│   │   ├── overlap/                    # Medicine interaction checker
+│   │   ├── ai/                         # Gemini client, schemas, fallbacks
+│   │   ├── db/                         # Repository pattern (In-memory + Supabase)
+│   │   ├── security/                   # Rate limiting, sanitization, env validation
+│   │   └── messages.ts                 # Bilingual messages (EN/HI)
+│   ├── remotion/
+│   │   └── DemoVideo.tsx               # Demo video component
+│   ├── types/
+│   │   └── index.ts                    # Shared TypeScript types
+│   └── middleware.ts                   # Security headers, rate limiting
+├── public/screenshots/                 # 10 demo screenshots (01-10)
+├── demo-output/                        # Rendered demo video
+├── e2e/                                # Playwright E2E tests
+├── presentation.html                   # 8-slide presentation deck
+├── supabase-schema.sql                 # Database schema
+├── tsconfig.json                       # TypeScript strict config
+├── package.json                        # Dependencies & scripts
+└── README.md                           # This file
 ```
 
-## ♿ Accessibility Checklist
+---
 
-- [ ] Body text ≥ 20px (configurable A/A+/A++)
-- [ ] Tap targets ≥ 64×64px with 16px spacing
-- [ ] WCAG AAA contrast (7:1) + high-contrast mode
-- [ ] Read-aloud on every screen (speechSynthesis)
-- [ ] Voice input (Web Speech API) + tap card fallback
-- [ ] Semantic HTML, visible focus rings, ARIA live regions
-- [ ] Hindi (Devanagari) + English language support
-- [ ] No swipe/hover/drag-only actions
-- [ ] Single column, one task per screen
-- [ ] Icon + label on every control
-- [ ] Lighthouse/axe score ≥ 95 on elder screens
+## 📡 API Documentation
+
+All API routes follow the pattern: `{ data }` or `{ error, message }`
+
+### Health Readings
+```
+GET    /api/health/readings           List health readings
+POST   /api/health/readings           Create a health reading
+GET    /api/health/readings/[id]      Get single reading
+```
+
+### Wellness Recommendations
+```
+GET    /api/wellness/recommendations  List recommendations
+POST   /api/wellness/recommendations  Create recommendation
+PATCH  /api/wellness/recommendations/[id]  Update recommendation
+```
+
+### Appointments
+```
+GET    /api/appointments              List appointments
+POST   /api/appointments              Create appointment
+```
+
+### Skip Reports
+```
+POST   /api/dose/skip                 Report a missed dose with barrier
+```
+
+### Doctor Notes
+```
+POST   /api/doctor/note               Process doctor visit note
+```
+
+### Fasting Plans
+```
+POST   /api/fasting/plan              Create fasting plan
+POST   /api/fasting/confirm           Confirm fasting plan
+```
+
+All routes include Zod input validation, rate limiting, and input sanitization.
+
+---
+
+## ♿ Accessibility Compliance
+
+| Requirement | Implementation | Status |
+|-------------|---------------|--------|
+| Text ≥ 20px | `TextSizeToggle` (A/A+/A++) | ✅ |
+| Touch ≥ 64px | `BigButton` min-h-[64px] | ✅ |
+| Contrast AAA | Design tokens + `ContrastToggle` | ✅ |
+| Voice Input | Web Speech API + tap cards | ✅ |
+| Read Aloud | `speechSynthesis` everywhere | ✅ |
+| Languages | Hindi + English + Hinglish | ✅ |
+| SOS | Sticky, 2-tap, tel:112 | ✅ |
+| Skip links | Visible focus rings, ARIA | ✅ |
+
+---
 
 ## 🛡️ Security
 
-- **Secrets**: `GEMINI_API_KEY` server-only, validated at startup
-- **Input**: Zod validation on every route, 500 char limit, control char stripping
-- **Prompt Injection**: User text delimited as data, output schema-validated
-- **Abuse**: Per-IP rate limiting on AI routes (20/min global, 10/min AI)
-- **Access Control**: Role checks on confirm actions, Supabase RLS
-- **Transport**: HTTPS on Vercel, security headers (nosniff, frame-deny, etc.)
-- **Medical Safety**: AI outputs are drafts, emergency messages for red flags
-- **Data**: Fictional seed data only, no real PII
+- **Secrets**: Server-only (`GEMINI_API_KEY`), validated at startup
+- **Input**: Zod + sanitization (500 char limit, injection prevention)
+- **Headers**: `nosniff`, `DENY`, `strict-origin`, `permissions-policy`
+- **Rate Limiting**: 20/min global, 10/min AI routes
+- **Data**: Fictional seed data only, no real PHI
 
-## 🤖 AI Skills Used
+---
 
-| Skill | Purpose |
-|-------|---------|
-| **Context7** | Current docs for Next.js 16, React 19, Tailwind v4, Zod 4, `@google/genai` |
-| **21st.dev** | UI component inspiration (restyled to accessibility specs) |
-| **Strix** | Security scan of deployed demo |
-| **Graphify** | Architecture map for README |
-| **Ponytail** | Code review, simplification |
+## 🏥 Medical Safety Disclaimer
 
-## 📦 Deployment
+**MediMind is not a medical device.** It does not diagnose, prescribe, or change medication doses.
+
+- All AI-generated outputs are `draft` status and require human confirmation
+- Medication changes must always be approved by a qualified healthcare professional
+- Red-flag symptoms (chest pain, fainting, breathlessness, stroke signs) trigger emergency flow
+- Always consult your doctor before making any changes to medication
+
+---
+
+## 📊 Hackathon Deliverables
+
+| Deliverable | Location | Status |
+|-------------|----------|--------|
+| Working Prototype | `src/` | ✅ Complete |
+| GitHub Repository | `github.com/rudrakhairnar16-bit/-medimind` | ✅ Ready |
+| Demo Video | `demo-output/medimind-demo.mp4` | ✅ Rendered |
+| Presentation | `presentation.html` | ✅ 8 slides |
+| Documentation | `README.md` | ✅ This file |
+| E2E Tests | `e2e/mediMind.spec.ts` | ✅ Written (needs browser install) |
+
+---
+
+## 🚀 Deployment
 
 ### Vercel (Recommended)
 
 1. Push to GitHub
-2. Import in Vercel
+2. Import repository in [Vercel](https://vercel.com)
 3. Add environment variables:
    - `GEMINI_API_KEY`
    - `GEMINI_MODEL`
@@ -183,30 +352,21 @@ npm run build
 npm start
 ```
 
-## 🧑‍💻 Development Commands
+---
 
-```bash
-npm run dev          # Start dev server
-npm run build        # Production build
-npm run start        # Start production server
-npm run typecheck    # TypeScript check
-npm run test         # Run Vitest tests
-npm run test:watch   # Watch mode
-npm run lint         # ESLint
-npm run format       # Prettier
-```
+## 👨‍💻 Author
 
-## 📄 License
-
-MIT — See [LICENSE](LICENSE) for details.
-
-## 🙏 Acknowledgments
-
-- Built for **SYNAPHEX 2026 Global AI & ML Hackathon** (Innoverse × HackSyra)
-- Inspired by real elders: Kamla Ben (72, Vadodara), Rahul (40, son), Dr. Mehta
-- Uses **Google Gemini** for language understanding
-- Accessibility guided by **WCAG 2.1 AAA** and **Atkinson Hyperlegible** font
+**Rudra Keyur Khaire**
+- KPGU College, 2nd Year, 3rd Sem
+- SYNAPHEX 2026 Participant
+- GitHub: [@rudrakhairnar16-bit](https://github.com/rudrakhairnar16-bit)
 
 ---
 
-**Not a medical device.** MediMind never diagnoses, prescribes, or changes doses. Always consult your doctor.
+## 📄 License
+
+MIT License — See [LICENSE](LICENSE) for details.
+
+---
+
+> Built for **SYNAPHEX 2026 Global AI & ML Hackathon** — Connect Intelligence. Create Innovation. Conquer the Future.

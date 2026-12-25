@@ -1,6 +1,6 @@
 #!/usr/bin/env npx tsx
 /**
- * Create Supabase Schema — Saathi
+ * Create Supabase Schema — MediMind
  * Runs the schema SQL directly via Supabase client
  * Run: npx tsx scripts/create-schema.ts
  */

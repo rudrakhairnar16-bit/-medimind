@@ -1,6 +1,6 @@
 #!/usr/bin/env npx tsx
 /**
- * 10-User Testing Script — Saathi
+ * 10-User Testing Script — MediMind
  * Simulates structured feedback from 10 diverse users
  * Run: npx tsx scripts/user-testing.ts
  */

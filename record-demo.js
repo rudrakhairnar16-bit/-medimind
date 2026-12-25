@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const OUTPUT_DIR = path.join(__dirname, 'demo-output');
-const FINAL_VIDEO_PATH = path.join(OUTPUT_DIR, 'saathi-demo.mp4');
+const FINAL_VIDEO_PATH = path.join(OUTPUT_DIR, 'medimind-demo.mp4');
 
 // Ensure output directory exists
 if (!fs.existsSync(OUTPUT_DIR)) {
@@ -38,7 +38,7 @@ async function runDemo() {
   const BASE = 'http://localhost:3000';
 
   try {
-    console.log('🎬 Starting Saathi demo recording...');
+    console.log('🎬 Starting MediMind demo recording...');
 
     // ============ LANDING PAGE ============
     console.log('📍 Landing page...');

@@ -1,6 +1,6 @@
 #!/usr/bin/env npx tsx
 /**
- * Seed Script — Saathi
+ * Seed Script — MediMind
  * Populates Supabase with realistic demo data for 10 users
  * Run: npx tsx scripts/seed.ts
  */

@@ -1,4 +1,4 @@
-# 10-User Testing Report — Saathi
+# 10-User Testing Report — MediMind
 
 **Date:** 2026-11-15  
 **App Version:** Production (https://1-xi-swart.vercel.app)  
@@ -153,7 +153,7 @@ Full detailed results in: `user-testing-results.json`
 
 ## 🏁 Conclusion
 
-**Saathi is ready for demo** with strong core experience:
+**MediMind is ready for demo** with strong core experience:
 - ✅ Hindi-first design validated
 - ✅ Accessibility features work (contrast, read-aloud, large targets)
 - ✅ Caregiver dashboard provides actionable insights
