@@ -551,6 +551,8 @@ export class InMemoryRepository implements RepoInterface {
   // ---- Seeding ----
   async seedData(): Promise<void> {
     if (this.seeded) return;
+    // Set before calling repo methods that call ensureSeeded() to avoid recursion
+    this.seeded = true;
 
     // Create people with fixed IDs for testing
     const elder: Person = { id: SEED_ELDER_ID, ...SEED_PEOPLE[0] };
